@@ -14,27 +14,11 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fas fa-leaf"></i> Powered by Deep Learning
-                </div>
-                <h1 class="hero-title">
-                    Protect Your Chilli Crops with
-                    <span class="gradient-text">AI Intelligence</span>
+                
+                <h1 class="hero-title">Discover. Decode. Develop.
+                    <span class="gradient-text">A smarter vision for chilli crop health.</span>
                 </h1>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">4+</div>
-                        <div class="stat-label">Diseases Detected</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">90%</div>
-                        <div class="stat-label">Accuracy</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">&lt;10s</div>
-                        <div class="stat-label">Response Time</div>
-                    </div>
-                </div>
+                
             </div>
         </div>
     </section>
@@ -44,27 +28,27 @@
         <div class="container">
             <div class="upload-card">
                 <div class="upload-header">
-                    <h2>Analyze Your Chilli Plant</h2>
-                    <p>Upload a clear image of the affected leaf for instant diagnosis</p>
+                    <h2>From Leaf to Insight.</h2>
+                    <p>An intelligent vision system for chilli disease recognition</p>
                 </div>
 
                 <div class="upload-area" id="uploadArea">
                     <input type="file" id="fileInput" accept="image/*" hidden>
                     <div class="upload-content">
                         <div class="upload-icon">
-                            <i class="fas fa-leaf"></i>
+                            <i class="fas fa-microscope"></i>
                         </div>
-                        <h3>Upload Chilli Leaf Image</h3>
-                        <p>Supports: JPG, JPEG, PNG (Max 16MB)</p>
+                        <h3>Initialize Visual Inspection</h3>
+                        <p>IMAGE INPUT · JPG / JPEG / PNG · 16 MB MAX</p>
                         <div class="button-group">
                             <button class="btn btn-primary" id="selectFileBtn">
-                                <i class="fas fa-image"></i> Choose Image
+                                <i class=" fas fa-images"></i> Import Leaf Image
                             </button>
                             <button class="btn btn-camera" id="openCameraBtn">
-                                <i class="fas fa-camera"></i> Open Camera
+                                <i class="fas fa-crosshairs"></i> Capture Live Image
                             </button>
                         </div>
-                        <p class="upload-hint">or drag & drop an image here</p>
+                        <p class="upload-hint">Drop your image into the analysis field</p>
                     </div>
                 </div>
 
@@ -76,7 +60,7 @@
                         </button>
                     </div>
                     <button class="btn btn-success btn-large" id="analyzeBtn">
-                        <i class="fas fa-search"></i> Analyze Disease
+                        <i class="fas fa-search"></i> Execute Disease Analysis
                     </button>
                 </div>
 
@@ -100,29 +84,55 @@
             </div>
 
             <div class="results-grid">
-                <!-- Main Result Card -->
-                <div class="result-card main-result">
-                    <div class="result-badge" id="severityBadge">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span id="severityText">Medium Severity</span>
-                    </div>
-                    <h3 class="disease-name" id="diseaseName">Loading...</h3>
-                    <div class="confidence-section">
-                        <div class="confidence-label">Confidence Score</div>
-                        <div class="confidence-bar">
-                            <div class="confidence-fill" id="confidenceFill"></div>
-                        </div>
-                        <div class="confidence-value" id="confidenceValue">0%</div>
-                    </div>
-                    <p class="disease-description" id="diseaseDescription">Loading description...</p>
-                    <div style="margin-top: 16px;"><button type="button" class="btn btn-outline" id="sendSmsBtn"><i class="fas fa-sms"></i> Send SMS Alert</button><p id="smsStatus" role="status" aria-live="polite"></p></div>
-                </div>
+                
+
+<!-- Main Result Card -->
+<div class="result-card main-result">
+    <div class="result-badge" id="severityBadge">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="severityText">Medium Severity</span>
+    </div>
+
+    <div class="diagnosis-summary">
+        <div class="diagnosis-details">
+            <span class="diagnosis-eyebrow">CHILLINEXIS · AI REPORT</span>
+            <h3 class="disease-name" id="diseaseName">Loading...</h3>
+            <p class="disease-description" id="diseaseDescription">
+                Loading description...
+            </p>
+        </div>
+
+        <div class="confidence-panel">
+            <span class="confidence-label">Model confidence</span>
+            <div class="confidence-value" id="confidenceValue">0%</div>
+            <div class="confidence-bar">
+                <div class="confidence-fill" id="confidenceFill"></div>
+            </div>
+            <p class="confidence-note">Prediction confidence score</p>
+        </div>
+    </div>
+
+    <div class="diagnosis-actions">
+        <span class="analysis-label">
+            <i class="fas fa-microscope"></i>
+            Chilli leaf analysis
+        </span>
+
+        <button type="button" class="btn btn-outline" id="sendSmsBtn">
+            <i class="fas fa-sms"></i> Send SMS Alert
+        </button>
+    </div>
+
+    <p id="smsStatus" role="status" aria-live="polite"></p>
+</div>
+
+
 
                 <!-- Symptoms Card -->
                 <div class="info-card">
                     <div class="info-card-header">
                         <i class="fas fa-stethoscope"></i>
-                        <h4>Symptoms</h4>
+                        <h4>Disease Signature</h4>
                     </div>
                     <ul class="info-list" id="symptomsList">
                         <li>Loading...</li>
@@ -133,7 +143,7 @@
                 <div class="info-card highlight">
                     <div class="info-card-header">
                         <i class="fas fa-prescription-bottle"></i>
-                        <h4>Treatment Recommendations</h4>
+                        <h4>Action Plan</h4>
                     </div>
                     <ul class="info-list" id="treatmentList">
                         <li>Loading...</li>
@@ -144,7 +154,7 @@
                 <div class="info-card">
                     <div class="info-card-header">
                         <i class="fas fa-shield-alt"></i>
-                        <h4>Prevention Tips</h4>
+                        <h4>Crop Protection Guide</h4>
                     </div>
                     <ul class="info-list" id="preventionList">
                         <li>Loading...</li>
@@ -221,7 +231,7 @@
                 <div class="info-card prognosis-card danger" id="nextDiseaseCard">
                     <div class="info-card-header">
                         <i class="fas fa-virus"></i>
-                        <h4>Next Likely Disease</h4>
+                        <h4>Emerging Disease Risk</h4>
                     </div>
                     <div class="prognosis-content">
                         <div class="next-disease-name" id="nextDiseaseName">–</div>
@@ -243,72 +253,99 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Why Choose Chilli Care?</h2>
-                <p>Industry-leading technology for agricultural disease detection</p>
+    
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="editorial-content">
+            <div class="editorial-intro">
+                <span class="editorial-label">THE CHILLINEXIS APPROACH</span>
+
+                <h2>From leaf to knowledge.</h2>
+
+                <p>
+                    Computer vision helps examine chilli leaves,
+                    bringing disease predictions and plant-health
+                    information into one place.
+                </p>
             </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-bolt"></i>
+
+            <div class="editorial-highlights">
+                <div class="editorial-item">
+                    <div class="editorial-icon">
+                        <i class="fas fa-microscope"></i>
                     </div>
-                    <h3>Lightning Fast</h3>
-                    <p>Get results in under 10 seconds with our optimized deep learning models</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-bullseye"></i>
+                    <div>
+                        <h3>AI Disease Detection</h3>
+                        <p>Identify supported chilli leaf disease categories using a trained model.</p>
                     </div>
-                    <h3>Highly Accurate</h3>
-                    <p>90% accuracy rate validated on thousands of real-world images</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>Mobile Friendly</h3>
-                    <p>Works seamlessly on any device - desktop, tablet, or smartphone</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
+
+                <div class="editorial-item">
+                    <div class="editorial-icon">
                         <i class="fas fa-leaf"></i>
                     </div>
-                    <h3>Organic Solutions</h3>
-                    <p>Get eco-friendly treatment options alongside conventional methods</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-database"></i>
+                    <div>
+                        <h3>Plant Health Insights</h3>
+                        <p>Explore relevant symptoms, disease information, and crop-care guidance.</p>
                     </div>
-                    <h3>Comprehensive Data</h3>
-                    <p>Detailed disease information, symptoms, and prevention strategies</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>API Access</h3>
-                    <p>Integrate our detection engine into your own applications</p>
-                </div>
+                
+<div class="editorial-item">
+    <div class="editorial-icon">
+        <i class="fas fa-chart-line"></i>
+    </div>
+    <div>
+        <h3>Yield Prediction</h3>
+        <p>Estimate potential chilli harvest output using available crop and growing-condition data.</p>
+    </div>
+</div>
+
+<div class="editorial-item">
+    <div class="editorial-icon">
+        <i class="fas fa-coins"></i>
+    </div>
+    <div>
+        <h3>Market Price Intelligence</h3>
+        <p>Explore chilli market prices and available price forecasts to support informed selling decisions.</p>
+    </div>
+</div>
+
+<div class="editorial-item">
+    <div class="editorial-icon">
+        <i class="fas fa-sms"></i>
+    </div>
+    <div>
+        <h3>Smart Disease Alerts</h3>
+        <p>Send SMS notifications to farmers about detected chilli diseases and recommended next steps.</p>
+    </div>
+</div>
+
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Protect Your Crops?</h2>
-                <p>Join thousands of farmers using AI-powered disease detection</p>
-                <button class="btn btn-white btn-large" id="ctaStartBtn">
-                    <i class="fas fa-arrow-up"></i> Start Diagnosis Now
-                </button>
-            </div>
+    
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <div class="cta-accent"></div>
+
+            <h2>Your Next Insight Starts Here.</h2>
+
+            <p>Bring a chilli leaf. Discover what the model sees.</p>
+
+            <button class="btn btn-white btn-large" id="ctaStartBtn">
+                <i class="fas fa-arrow-right"></i> Analyze a Leaf
+            </button>
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- Farmer Support Chatbot -->
     <!--<button class="chatbot-toggle" id="chatbotToggle" title="Chat with Agricultural Expert">

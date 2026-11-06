@@ -184,11 +184,15 @@ button {
    3. Hero Section
    ============================================ */
 .hero {
-    padding: 6rem 0 4rem;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../images/background.jpg') center/cover no-repeat;
+   
+    min-height: 400px;
+    padding: 35px 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                url('../images/background.jpg') center center / cover no-repeat;
     color: white;
     position: relative;
     overflow: hidden;
+
 }
 
 .hero::before {
@@ -203,11 +207,15 @@ button {
 }
 
 .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    margin: 0 auto;
+   
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+    min-height: 320px;
+    margin: 0 auto;
+
 }
 
 .hero-badge {
@@ -304,23 +312,26 @@ button {
 }
 
 .upload-area {
-    border: 3px dashed var(--gray-300);
+    border: 1px dashed rgba(91, 255, 145, 0.55);
     border-radius: var(--radius-xl);
-    padding: 4rem 2rem;
+    padding: 2.5rem 2rem;
+    max-width: 850px;
+    margin: 0 auto;
     text-align: center;
     transition: all var(--transition-base);
     cursor: pointer;
-    background: var(--gray-50);
+    background: linear-gradient(145deg, #0b2116, #102b1c, #091a11);
 }
 
 .upload-area:hover {
-    border-color: var(--primary-color);
-    background: var(--primary-light);
+    border-color: rgba(91, 255, 145, 0.55);
+    background: linear-gradient(145deg, #0b2116, #102b1c, #091a11);
 }
+
 
 .upload-area.dragover {
     border-color: var(--primary-color);
-    background: var(--primary-light);
+    background: linear-gradient(145deg, #102b1c, #153923, #0b2116);
     transform: scale(1.02);
 }
 
@@ -496,15 +507,30 @@ button {
     opacity: 0.95;
 }
 
-/* Info Cards */
+
+    /* Clean, modern diagnosis information */
 .info-card {
-    background: white;
-    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border-radius: 14px;
     padding: 1.5rem;
-    box-shadow: var(--shadow-md);
-    border-left: 4px solid var(--gray-300);
-    transition: all var(--transition-base);
+    box-shadow: 0 4px 18px rgba(20, 45, 32, 0.05);
+    border: 1px solid #e4ece6;
+    border-left: 3px solid #159568;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
+
+.info-card:hover {
+    box-shadow: 0 8px 24px rgba(20, 45, 32, 0.09);
+    border-color: #b8d9c5;
+    border-left-color: #087b50;
+    transform: none;
+}
+
+.info-card.highlight {
+    background: #f7faf8;
+    border-left-color: #159568;
+}
+
 
 .info-card:hover {
     transform: translateY(-4px);
@@ -758,94 +784,115 @@ button {
 /* ============================================
    7. Features Section
    ============================================ */
+
+/* ============================================
+   7. ChilliNexis Editorial Features
+   ============================================ */
 .features-section {
-    padding: var(--section-padding);
-    background: white;
+    padding: 90px 0;
+    background: #0c2118;
+    color: #ffffff;
 }
 
-.section-header {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.section-header h2 {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--gray-900);
-    margin-bottom: 1rem;
-}
-
-.section-header p {
-    font-size: 1.125rem;
-    color: var(--gray-600);
-}
-
-.features-grid {
+.editorial-content {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.feature-card {
-    padding: 2rem;
-    border-radius: var(--radius-xl);
-    background: var(--gray-50);
-    transition: all var(--transition-base);
-    border: 2px solid transparent;
-}
-
-.feature-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
-    border-color: var(--primary-color);
-    background: white;
-}
-
-.feature-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: var(--radius-lg);
-    background: var(--gradient-primary);
-    color: white;
-    display: flex;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
     align-items: center;
-    justify-content: center;
-    font-size: 1.75rem;
-    margin-bottom: 1.5rem;
 }
 
-.feature-card h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--gray-900);
-    margin-bottom: 0.75rem;
+.editorial-label {
+    display: inline-block;
+    color: #6df0a9;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
 }
 
-.feature-card p {
-    color: var(--gray-600);
+.editorial-intro h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.editorial-intro > p {
+    color: #c5d9cc;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    max-width: 500px;
+}
+
+.editorial-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.editorial-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.editorial-icon {
+    color: #6df0a9;
+    font-size: 1.5rem;
+    padding-top: 4px;
+}
+
+.editorial-item h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.editorial-item p {
+    color: #b7c9bd;
     line-height: 1.7;
+    margin: 0;
 }
 
 /* ============================================
    8. CTA Section
    ============================================ */
+
 .cta-section {
-    padding: var(--section-padding);
-    background: var(--gradient-hero);
-    color: white;
+    padding: 4.5rem 1.5rem;
+    background: #f5f7f4;
+    color: #153c2a;
     text-align: center;
+    border-top: 1px solid #e4ebe5;
+    border-bottom: 1px solid #e4ebe5;
 }
 
 .cta-content h2 {
-    font-size: 1.8rem;
-    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: #153c2a;
     margin-bottom: 1rem;
 }
 
 .cta-content p {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    color: #64746a;
     margin-bottom: 2rem;
-    opacity: 0.9;
+    opacity: 1;
+}
+
+.cta-content .btn-white {
+    background: #087b50;
+    color: #ffffff;
+    border: 1px solid #087b50;
+    border-radius: 10px;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.cta-content .btn-white:hover {
+    background: #066641;
+    border-color: #066641;
+    transform: translateY(-2px);
 }
 
 /* ============================================
@@ -1081,6 +1128,27 @@ button {
         font-size: 0.75rem;
     }
     
+     /* ChilliNexis Editorial Features - Mobile */
+  
+.editorial-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2.5rem;
+    width: 100%;
+}
+
+.editorial-intro,
+.editorial-highlights {
+    min-width: 0;
+    width: 100%;
+}
+
+.editorial-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
     /* Upload Section */
     .upload-card {
         padding: 1.5rem;
@@ -3414,4 +3482,381 @@ button {
     .page-hero-fade { width: 55%; }
     .page-hero-text h1 { font-size: 1.5rem; }
 }
+
+
+/* ChilliNexis Diagnosis Card */
+.main-result {
+    background: linear-gradient(135deg, #123b2b, #1d513b);
+    color: #f5fff8;
+    border: 1px solid #2b654a;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 14px 35px rgba(18, 59, 43, 0.16);
+}
+
+.main-result .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e8f7ed;
+    font-size: 0.85rem;
+}
+
+.diagnosis-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(200px, 0.7fr);
+    gap: 28px;
+    align-items: center;
+    margin: 26px 0;
+}
+
+.diagnosis-eyebrow {
+    color: #86e5ac;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.main-result .disease-name {
+    color: #ffffff;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.25;
+    margin: 12px 0;
+}
+
+.main-result .disease-description {
+    color: #d0e4d7;
+    line-height: 1.7;
+}
+
+.confidence-panel {
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.main-result .confidence-label,
+.confidence-note {
+    color: #d0e4d7;
+}
+
+.main-result .confidence-value {
+    color: #86e5ac;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.main-result .confidence-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.main-result .confidence-fill {
+    height: 100%;
+    background: #86e5ac;
+    border-radius: inherit;
+}
+
+.confidence-note {
+    font-size: 0.78rem;
+    margin: 10px 0 0;
+}
+
+.diagnosis-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.analysis-label {
+    color: #d0e4d7;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.main-result .diagnosis-actions .btn {
+    color: #ffffff;
+    border-color: #86e5ac;
+}
+
+.main-result #smsStatus {
+    color: #d0e4d7;
+}
+
+@media (max-width: 650px) {
+    .main-result {
+        padding: 20px;
+    }
+
+    .diagnosis-summary {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .confidence-panel {
+        padding: 18px;
+    }
+}
+
+
+/* ChilliNexis — Diagnosis and Plant Analysis Cards */
+.results-grid .info-card {
+    background: #ffffff;
+    border: 1px solid #dfe7df;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(34, 57, 39, 0.035);
+    transition: border-color 0.2s ease;
+}
+
+.results-grid .info-card:hover {
+    border-color: #9dbda5;
+    box-shadow: 0 2px 8px rgba(34, 57, 39, 0.035);
+    transform: none;
+}
+
+/* Treatment, organic solutions and risk states */
+.results-grid .info-card.highlight {
+    background: #f5f8f2;
+    border-color: #d7e4d6;
+    border-left: 3px solid #527c59;
+}
+
+.results-grid .info-card.success {
+    background: #f6f8f2;
+    border-color: #dce5d5;
+    border-left: 3px solid #71894e;
+}
+
+.results-grid .info-card.danger {
+    background: #fbf6f3;
+    border-color: #eadbd3;
+    border-left: 3px solid #b66b55;
+}
+
+/* Plant health and yield: primary analysis sections */
+.results-grid #healthStatusCard,
+.results-grid #yieldCard {
+    background: #eef4eb;
+    border: 1px solid #cbdcc9;
+    border-top: 3px solid #426e4b;
+    border-radius: 10px;
+}
+
+/* Card headings */
+.results-grid .info-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.results-grid .info-card-header i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #e9f0e6;
+    color: #416b49;
+    font-size: 1rem;
+}
+
+.results-grid .info-card-header h4 {
+    color: #294332;
+    font-size: 1.02rem;
+    font-weight: 650;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Symptoms, treatment and prevention lists */
+.results-grid .info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.results-grid .info-list li {
+    position: relative;
+    padding: 11px 0 11px 21px;
+    border-bottom: 1px solid #edf0e9;
+    color: #536256;
+    line-height: 1.7;
+    font-size: 0.94rem;
+}
+
+.results-grid .info-list li:last-child {
+    border-bottom: none;
+}
+
+.results-grid .info-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 19px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #62866a;
+}
+
+/* Plant health and yield values */
+.results-grid #healthStatusCard .prognosis-value,
+.results-grid #yieldCard .prognosis-value {
+    color: #315e3b;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.results-grid .prognosis-note,
+.results-grid .next-disease-reason {
+    color: #58685b;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* Keep the cards comfortable on smaller screens */
+@media (max-width: 650px) {
+    .results-grid .info-card {
+        padding: 19px;
+    }
+
+    .results-grid .info-card-header {
+        align-items: flex-start;
+    }
+}
+
+
+
+
+/* About Us hero banner — ChilliNexis */
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 46px 0;
+    color: #ffffff;
+    background: linear-gradient(
+        120deg,
+        #143c29 0%,
+        #20633d 58%,
+        #328454 100%
+    );
+}
+
+.about-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 7%;
+    top: -190px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.035),
+        0 0 0 70px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.about-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.about-hero-copy {
+    max-width: 800px;
+}
+
+.about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: #d1fae5;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.about-hero h1 {
+    margin: 0 0 0.75rem;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.about-hero p {
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.7;
+}
+
+.about-hero-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 3rem;
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 3rem 0;
+    }
+
+    .about-hero-inner {
+        gap: 1rem;
+    }
+
+    .about-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .about-hero-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero-inner {
+        align-items: flex-start;
+    }
+
+    .about-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .about-hero-icon {
+        display: none;
+    }
+}
+
 

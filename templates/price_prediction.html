@@ -9,21 +9,31 @@
 {% block title %}Indian Mandi Price Prediction | Chilli Care{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/price_prediction.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/price_prediction.css', v='2') }}">
 {% endblock %}
 
 {% block content %}
 
 <!-- Page Hero Banner -->
-<section class="page-hero-banner">
-    <div class="page-hero-img" style="background-image: url('{{ url_for('static', filename='images/background.jpg') }}');"></div>
-    <div class="page-hero-fade"></div>
-    <div class="container page-hero-text">
-        
-        <h1>Indian APMC Mandi Market Price Intelligence</h1>
-        <p class="hero-subtext">Live agricultural mandi analysis across States, Districts, APMC Markets & Quality Grades with Disease Financial Risk Valuation</p>
+
+<!-- Price Prediction Dashboard Header -->
+<section class="price-hero">
+    <div class="container price-hero-inner">
+        <div class="price-hero-copy">
+            <span class="price-eyebrow">
+                <i class="fas fa-chart-line"></i>
+                CHILLINEXIS MARKET INTELLIGENCE
+            </span>
+            <h1>Indian APMC Mandi Market Price Intelligence</h1>
+            <p>Analyze chilli prices across states, districts, APMC markets and quality grades to estimate your harvest value and understand disease-related financial risks.</p>
+        </div>
+
+        <div class="price-hero-icon" aria-hidden="true">
+            <i class="fas fa-chart-column"></i>
+        </div>
     </div>
 </section>
+
 
 <!-- Main Container -->
 <section class="price-pred-section">
@@ -426,5 +436,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/price_prediction.js') }}"></script>
+<script src="{{ url_for('static', filename='js/price_prediction.js', v='2') }}"></script>
 {% endblock %}

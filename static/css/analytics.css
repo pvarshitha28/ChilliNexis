@@ -704,3 +704,1068 @@ html {
         padding: 0.75rem 0;
     }
 }
+
+
+/* ==========================================
+   ChilliNexis Analytics — Refined Insights
+   ========================================== */
+
+.disease-insights-section {
+    background: #ffffff;
+    padding: 28px;
+    border: 1px solid #e4ece5;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(28, 60, 40, 0.045);
+}
+
+.disease-insights-section > .section-header {
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e8eee9;
+}
+
+.disease-insights-section .section-header h2 {
+    color: #193d2a;
+    font-size: 1.45rem;
+}
+
+.disease-insights-section .section-header h2 i {
+    color: #218653;
+}
+
+.disease-insights-section .section-header p {
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+/* Threat comparison: remove the heavy card appearance */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: 28px;
+    border-top: 1px solid #e4ece5;
+    border-bottom: 1px solid #e4ece5;
+}
+
+.insight-card {
+    padding: 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.insight-card + .insight-card {
+    border-left: 1px solid #e4ece5;
+}
+
+.insight-card::before {
+    display: none;
+}
+
+.insight-card-danger,
+.insight-card-success {
+    background: transparent;
+}
+
+.insight-card-header {
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.insight-rank {
+    margin-left: auto;
+    font-size: 0.72rem;
+}
+
+.insight-disease-name {
+    color: #1d3929;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.insight-causes,
+.insight-prevention {
+    margin-top: 20px;
+}
+
+.insight-causes h4,
+.insight-prevention h4 {
+    font-size: 0.9rem;
+}
+
+.causes-list {
+    gap: 8px;
+}
+
+.causes-list li,
+.insight-prevention p {
+    line-height: 1.7;
+}
+
+/* Ranking as a clean list rather than individual tiles */
+.disease-ranking {
+    border-top: 0;
+    padding-top: 8px;
+}
+
+.disease-ranking h4 {
+    margin-bottom: 18px;
+    color: #193d2a;
+}
+
+.ranking-list {
+    gap: 0;
+}
+
+.ranking-item {
+    grid-template-columns: 36px minmax(120px, 1fr) minmax(70px, 180px) 55px;
+    gap: 14px;
+    padding: 14px 8px;
+    background: transparent;
+    border-bottom: 1px solid #edf1ed;
+    border-radius: 0;
+}
+
+.ranking-item:first-child {
+    border-top: 1px solid #edf1ed;
+}
+
+.ranking-item:hover {
+    background: #f8fbf8;
+}
+
+.ranking-name {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ranking-bar-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.ranking-count {
+    text-align: right;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .disease-insights-section {
+        padding: 20px;
+    }
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .insight-card {
+        padding: 22px 4px;
+    }
+
+    .insight-card + .insight-card {
+        border-left: 0;
+        border-top: 1px solid #e4ece5;
+    }
+
+    .ranking-item {
+        grid-template-columns: 28px minmax(0, 1fr) 65px;
+        gap: 10px;
+    }
+
+    .ranking-bar-wrap {
+        display: none;
+    }
+
+    .ranking-count {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* =========================================
+   CHILLINEXIS — ANALYTICS VISUAL REFRESH
+   ========================================= */
+
+:root {
+    --analytics-forest: #173f2b;
+    --analytics-green: #278454;
+    --analytics-sage: #eaf4ec;
+    --analytics-line: #e3ebe4;
+    --analytics-muted: #718176;
+}
+
+.analytics-content {
+    color: #20382a;
+}
+
+/* KPI cards */
+.stats-grid {
+    gap: 18px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    border: 1px solid var(--analytics-line);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #ffffff 65%, #f3f8f3);
+    box-shadow: 0 5px 18px rgba(25, 62, 40, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(25, 62, 40, 0.09);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: -26px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: rgba(39, 132, 84, 0.07);
+}
+
+.stat-card h3,
+.stat-card .stat-value {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-card .stat-value {
+    color: var(--analytics-forest);
+    font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+.stat-card h3 {
+    color: var(--analytics-muted);
+    font-weight: 600;
+}
+
+/* Chart panels */
+.charts-grid {
+    gap: 22px;
+}
+
+.chart-card {
+    border: 1px solid var(--analytics-line);
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 6px 22px rgba(25, 62, 40, 0.045);
+}
+
+.chart-card h3 {
+    color: var(--analytics-forest);
+    font-weight: 750;
+}
+
+/* Disease insight section */
+.disease-insights-section {
+    border: 1px solid #dce9de;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at top right, rgba(207, 232, 211, 0.35), transparent 42%),
+        #ffffff;
+    box-shadow: 0 8px 28px rgba(25, 62, 40, 0.055);
+}
+
+.disease-insights-section > .section-header {
+    align-items: flex-start;
+}
+
+.disease-insights-section .section-header h2 {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    letter-spacing: -0.025em;
+}
+
+/* Threat comparison */
+.insights-grid {
+    background: rgba(244, 249, 244, 0.7);
+    border: 1px solid #e1ebe2;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.insight-card {
+    min-width: 0;
+    transition: background 0.2s ease;
+}
+
+.insight-card:hover {
+    background: rgba(234, 244, 236, 0.6);
+}
+
+.insight-card-header {
+    align-items: center;
+}
+
+.insight-disease-name {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.insight-causes h4,
+.insight-prevention h4 {
+    color: var(--analytics-forest);
+    font-weight: 750;
+}
+
+/* Ranked disease leaderboard */
+.ranking-item {
+    position: relative;
+    transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.ranking-item:first-child {
+    background: #f0f8f0;
+}
+
+.ranking-item:first-child .ranking-name {
+    color: #17633a;
+    font-weight: 800;
+}
+
+.ranking-item:first-child .ranking-count {
+    color: #17633a;
+    font-weight: 800;
+}
+
+.ranking-name {
+    font-weight: 650;
+}
+
+.ranking-bar-wrap {
+    overflow: hidden;
+    border-radius: 99px;
+}
+
+.ranking-bar {
+    border-radius: 99px;
+}
+
+/* Prediction history */
+.predictions-section,
+.history-section {
+    border: 1px solid var(--analytics-line);
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 6px 22px rgba(25, 62, 40, 0.04);
+}
+
+.predictions-table,
+#predictionsTable {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.predictions-table thead th,
+#predictionsTable thead th {
+    background: #f0f6f0;
+    color: #42624c;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.predictions-table tbody tr:hover,
+#predictionsTable tbody tr:hover {
+    background: #f7fbf7;
+}
+
+/* Keyboard accessibility */
+.stat-card:focus-within,
+.chart-card:focus-within {
+    outline: 2px solid #6aa982;
+    outline-offset: 2px;
+}
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .chart-card {
+        border-radius: 15px;
+    }
+
+    .disease-insights-section {
+        border-radius: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card,
+    .insight-card,
+    .ranking-item {
+        transition: none;
+    }
+
+    .stat-card:hover {
+        transform: none;
+    }
+}
+
+/* Modern Analytics Dashboard Header */
+.analytics-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 46px 0;
+    color: #ffffff;
+    background: linear-gradient(120deg, #143c29 0%, #20633d 58%, #328454 100%);
+}
+
+.analytics-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 7%;
+    top: -190px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.035),
+        0 0 0 70px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.analytics-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.analytics-hero-copy {
+    max-width: 680px;
+}
+
+.analytics-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    color: #c7ebcf;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.analytics-hero h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+.analytics-hero p {
+    max-width: 560px;
+    margin: 14px 0 0;
+    color: #e0eee3;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.analytics-hero-icon {
+    display: grid;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    font-size: 2.6rem;
+    transform: rotate(3deg);
+}
+
+@media (max-width: 600px) {
+    .analytics-hero {
+        padding: 34px 0;
+    }
+
+    .analytics-hero-icon {
+        display: none;
+    }
+
+    .analytics-hero p {
+        font-size: 0.92rem;
+    }
+}
+
+
+
+/* =====================================
+   Analytics KPI Cards — Visual Upgrade
+   ===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 24px 20px;
+    overflow: hidden;
+    border: 1px solid #e1eae2;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(24, 62, 39, 0.045);
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: #328454;
+}
+
+.stat-card:nth-child(2)::before {
+    background: #58a66b;
+}
+
+.stat-card:nth-child(3)::before {
+    background: #e5a43b;
+}
+
+.stat-card:nth-child(4)::before {
+    background: #4b91c6;
+}
+
+.stat-card::after {
+    content: none;
+}
+
+.stat-icon {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 1.2rem;
+}
+
+.stat-icon-primary {
+    background: #e6f2e8;
+    color: #247344;
+}
+
+.stat-icon-success {
+    background: #e8f5ed;
+    color: #328454;
+}
+
+.stat-icon-warning {
+    background: #fff3dc;
+    color: #b87916;
+}
+
+.stat-icon-info {
+    background: #e8f2fb;
+    color: #347db0;
+}
+
+.stat-details {
+    min-width: 0;
+}
+
+.stat-value {
+    color: #193d2a;
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    margin-top: 5px;
+    color: #718176;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 14px;
+    }
+
+    .stat-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .stat-value {
+        font-size: 1.35rem;
+    }
+
+    .stat-label {
+        font-size: 0.76rem;
+    }
+}
+
+
+
+/* =====================================
+   Disease Insights — Featured Section
+   ===================================== */
+
+.disease-insights-section {
+    margin-top: 30px;
+    padding: 30px;
+    border: 1px solid #dce9de;
+    border-radius: 20px;
+    background: #f8fbf8;
+    box-shadow: 0 8px 26px rgba(24, 62, 39, 0.045);
+}
+
+.disease-insights-section > .section-header {
+    margin-bottom: 26px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e1ebe2;
+}
+
+.disease-insights-section > .section-header h2 {
+    color: #173f2b;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.disease-insights-section > .section-header h2 i {
+    color: #278454;
+    margin-right: 8px;
+}
+
+.disease-insights-section > .section-header p {
+    margin-top: 8px;
+    color: #718176;
+    line-height: 1.65;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.insight-card {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e1eae2;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(24, 62, 39, 0.035);
+}
+
+.insight-card-danger {
+    border-top: 4px solid #d95d52;
+}
+
+.insight-card-success {
+    border-top: 4px solid #43a66a;
+}
+
+.insight-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.insight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.insight-badge-danger {
+    background: #fff0ee;
+    color: #b83f35;
+}
+
+.insight-badge-success {
+    background: #eaf7ee;
+    color: #267443;
+}
+
+.insight-rank {
+    margin-left: auto;
+    color: #718176;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.insight-disease-name {
+    color: #193d2a;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.insight-disease-count {
+    margin-top: 8px;
+    color: #718176;
+    font-size: 0.88rem;
+}
+
+.insight-causes,
+.insight-prevention {
+    margin-top: 23px;
+}
+
+.insight-causes h4,
+.insight-prevention h4 {
+    margin-bottom: 10px;
+    color: #294d35;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.causes-list {
+    padding-left: 20px;
+}
+
+.causes-list li,
+.insight-prevention p {
+    color: #607164;
+    font-size: 0.88rem;
+    line-height: 1.75;
+}
+
+.disease-ranking {
+    padding-top: 24px;
+    border-top: 1px solid #e1ebe2;
+}
+
+.disease-ranking h4 {
+    margin-bottom: 18px;
+    color: #193d2a;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.disease-ranking h4 i {
+    margin-right: 8px;
+    color: #278454;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ranking-item {
+    border: 1px solid #e5ece6;
+    border-radius: 11px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ranking-item:hover {
+    border-color: #b7d8bf;
+    background: #f3f9f4;
+}
+
+@media (max-width: 768px) {
+    .disease-insights-section {
+        padding: 21px;
+        border-radius: 16px;
+    }
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .insight-card {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .disease-insights-section {
+        padding: 16px;
+    }
+
+    .insight-card {
+        padding: 17px;
+    }
+
+    .insight-rank {
+        margin-left: 0;
+    }
+}
+
+
+
+/* =====================================
+   Recent Predictions — Table Refresh
+   ===================================== */
+
+.predictions-section {
+    margin-top: 30px;
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid #e1eae2;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 6px 22px rgba(24, 62, 39, 0.045);
+}
+
+.predictions-section > .section-header {
+    margin-bottom: 22px;
+}
+
+.predictions-section > .section-header h2 {
+    color: #193d2a;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.predictions-section > .section-header h2 i {
+    margin-right: 8px;
+    color: #278454;
+}
+
+.predictions-section > .section-header p {
+    margin-top: 6px;
+    color: #718176;
+    font-size: 0.88rem;
+}
+
+.predictions-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5ece6;
+    border-radius: 12px;
+}
+
+.predictions-table {
+    width: 100%;
+    min-width: 590px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.predictions-table thead th {
+    padding: 15px 17px;
+    background: #edf5ee;
+    color: #42624c;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.055em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.predictions-table tbody td {
+    padding: 16px 17px;
+    border-bottom: 1px solid #edf1ed;
+    color: #405447;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.predictions-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.predictions-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.predictions-table tbody tr:hover {
+    background: #f6faf6;
+}
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.load-more-container .btn {
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.empty-state {
+    padding: 36px 20px;
+    text-align: center;
+}
+
+.empty-state > i {
+    margin-bottom: 12px;
+    color: #7ba789;
+    font-size: 2.4rem;
+}
+
+.empty-state h3 {
+    color: #193d2a;
+    font-weight: 800;
+}
+
+.empty-state p {
+    margin: 9px 0 18px;
+    color: #718176;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .predictions-section {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .predictions-section > .section-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .predictions-table thead th,
+    .predictions-table tbody td {
+        padding: 13px 12px;
+    }
+}
+
+
+/* ChilliNexis - Disease Insights redesign */
+.disease-insights-section {
+    background: #f4f8f4;
+    border: 1px solid #dce9de;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 8px 28px rgba(24, 62, 39, 0.06);
+}
+
+.disease-insights-section > .section-header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #dce9de;
+}
+
+.insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.insight-card {
+    padding: 25px;
+    border: 1px solid #e0e9e1;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(24, 62, 39, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(24, 62, 39, 0.09);
+}
+
+.insight-card-danger {
+    border-top: 4px solid #df6256;
+}
+
+.insight-card-success {
+    border-top: 4px solid #35a56b;
+}
+
+.insight-disease-name {
+    margin-top: 4px;
+    color: #173f2b;
+    font-weight: 800;
+}
+
+.insight-disease-count {
+    line-height: 1.7;
+}
+
+.insight-causes,
+.insight-prevention {
+    margin-top: 20px;
+}
+
+.causes-list li,
+.insight-prevention p {
+    line-height: 1.8;
+}
+
+.disease-ranking {
+    margin-top: 8px;
+    padding-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .disease-insights-section {
+        padding: 18px;
+    }
+
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .insight-card {
+        padding: 20px;
+    }
+}

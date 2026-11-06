@@ -9,21 +9,30 @@
 {% block title %}Analytics | Chilli Care{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css', v='2') }}">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 {% endblock %}
 
 {% block content %}
 
-    <!-- Page Hero Banner -->
-    <section class="page-hero-banner">
-        <div class="page-hero-img" style="background-image: url('{{ url_for('static', filename='images/background.jpg') }}');"></div>
-        <div class="page-hero-fade"></div>
-        <div class="container page-hero-text">
-            
-            <h1>Analytics</h1>
+    
+<!-- Analytics Dashboard Header -->
+<section class="analytics-hero">
+    <div class="container analytics-hero-inner">
+        <div class="analytics-hero-copy">
+            <span class="analytics-eyebrow">
+                <i class="fas fa-seedling"></i>
+                CHILLINEXIS INTELLIGENCE
+            </span>
+            <h1>Analytics Dashboard</h1>
+            <p>Understand your chilli crop health through your disease detection history.</p>
         </div>
-    </section>
+        <div class="analytics-hero-icon" aria-hidden="true">
+            <i class="fas fa-chart-line"></i>
+        </div>
+    </div>
+</section>
+
 
     <!-- Main Content Wrapper (maintains consistent height) -->
     <div class="analytics-main-wrapper">
@@ -249,3 +258,5 @@
     (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="CgkmkFtifEpgT2NTn4BfP";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
     </script>    
 {% endblock %}
+
+

@@ -13,6 +13,7 @@ from flask_mail import Mail, Message
 from werkzeug.utils import secure_filename
 import tensorflow as tf
 from tensorflow import keras
+from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from PIL import Image
 import io
 import base64
@@ -710,12 +711,14 @@ def load_model_and_classes():
     try:
         # Try loading different model formats with compatibility handling
         model_paths = [
-                'chilli_disease_final_model.h5',
-                'chilli_mobilenetv2_model.keras',
-                'best_chilli_disease_model.h5',
-                'chilli_disease_detection_model_final.h5',
-                'chilli_disease_detection_model_final.keras',
-                'chilli_disease_model_saved'
+                        
+            'chilli_disease_improved_mobilenetv2.keras',
+            'chilli_disease_final_model.h5',
+            'chilli_mobilenetv2_model.keras',
+            'best_chilli_disease_model.h5',
+            'chilli_disease_detection_model_final.h5',
+            'chilli_disease_detection_model_final.keras',
+            'chilli_disease_model_saved'
         ]
         
         for model_path in model_paths:
@@ -780,8 +783,8 @@ def load_model_and_classes():
             )
         
         # Load class names
-        if os.path.exists('class_names.json'):
-            with open('class_names.json', 'r') as f:
+        if os.path.exists('improved_class_names.json'):
+            with open('improved_class_names.json', 'r', encoding='utf-8') as f:
                 class_names = json.load(f)
         else:
             # Default class names if file doesn't exist
@@ -1191,8 +1194,8 @@ def preprocess_image(image_file):
         img = img.resize((IMG_WIDTH, IMG_HEIGHT))
         
         # Convert to array and normalize
-        img_array = np.array(img)
-        img_array = img_array / 255.0
+        img_array = np.array(img, dtype=np.float32)
+        img_array = preprocess_input(img_array)
         img_array = np.expand_dims(img_array, axis=0)
         
         return img_array, img

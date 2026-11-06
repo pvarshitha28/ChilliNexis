@@ -6,14 +6,24 @@
 
 {% block content %}
 
-    <section class="page-hero-banner">
-        <div class="page-hero-img" style="background-image: url('{{ url_for('static', filename='images/background.jpg') }}');"></div>
-        <div class="page-hero-fade"></div>
-        <div class="container page-hero-text">
-            
+    
+<!-- About Us Dashboard Header -->
+<section class="about-hero">
+    <div class="container about-hero-inner">
+        <div class="about-hero-copy">
+            <span class="about-eyebrow">
+                <i class="fas fa-seedling"></i>
+                ABOUT CHILLINEXIS
+            </span>
             <h1>About Us</h1>
+            <p>Discover how intelligent disease detection and agricultural market insights can support healthier chilli crops and informed farming decisions.</p>
         </div>
-    </section>
+        <div class="about-hero-icon" aria-hidden="true">
+            <i class="fas fa-leaf"></i>
+        </div>
+    </div>
+</section>
+
 
     <section style="padding: 5rem 0; background: white;">
         <div class="container" style="max-width: 900px;">

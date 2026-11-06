@@ -9,20 +9,56 @@
 {% block title %}Diseases | Chilli Care{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/diseases.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/diseases.css', v='2') }}">
 {% endblock %}
 
 {% block content %}
 
-<!-- Page Hero Banner -->
-<section class="page-hero-banner">
-    <div class="page-hero-img" style="background-image: url('{{ url_for('static', filename='images/background.jpg') }}');"></div>
-    <div class="page-hero-fade"></div>
-    <div class="container page-hero-text">
-       
-        <h1>Chilli Disease Guide</h1>
+
+```html
+<!-- ChilliNexis Disease Hero -->
+<section class="diseases-hero">
+    <div class="container diseases-hero-content">
+
+        <div class="diseases-hero-text">
+            <span class="diseases-hero-eyebrow">
+                <i class="fas fa-leaf"></i>
+                CHILLINEXIS / PLANT HEALTH
+            </span>
+
+            <h1>
+                Know the signs.<br>
+                <span>Protect your chillies.</span>
+            </h1>
+
+            <p>
+                Explore chilli plant diseases, recognize early symptoms,
+                and discover practical guidance to help protect your crop.
+            </p>
+
+            <div class="diseases-hero-stats">
+                <div class="diseases-hero-stat">
+                    <i class="fas fa-microscope"></i>
+                    <span>Disease identification</span>
+                </div>
+
+                <div class="diseases-hero-stat">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Prevention guidance</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="diseases-hero-visual" aria-hidden="true">
+            <div class="diseases-hero-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+        </div>
+
     </div>
 </section>
+```
+
 
 
 <!-- Search & Filter Bar -->
@@ -89,7 +125,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/diseases.js') }}"></script>
+<script src="{{ url_for('static', filename='js/diseases.js', v='2') }}"></script>
 
 <!-- Chatbase Chatbot -->
 <script>

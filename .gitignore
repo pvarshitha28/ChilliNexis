@@ -1,0 +1,64 @@
+# Dataset folders
+test/
+train/
+valid/
+uploads/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Hugging Face model cache (do not commit ~1GB model files)
+.cache/
+*.bin
+*.safetensors
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+# Image assets
+chilli_balanced_cnn.keras
+chilli_mobilenetv2_model.keras
+chilli_balanced_cnn_classes.json
+chilli_mobilenetv2_classes.json
+train_balanced_cnn.py
+train_mobilenet.py
+error_images/
+
+cookies.txt
+
+.env*
+!.env.example
+*.backup
+app_before_*.py
+*_backup.html
+*_before_*.html
+server.log
+*.h5
+*.keras
+!chilli_disease_improved_mobilenetv2.keras
+add_admin_user.py
+create_admin.py
+debug_flask.py
+app.py.backup
+app_before_*.py
+*_before_*.html
+static/js/sms-alert-before-demo.js
