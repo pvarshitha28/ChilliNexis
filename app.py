@@ -803,6 +803,13 @@ def load_model_and_classes():
         raise
 
 
+# Load disease detection model when Flask is imported by Gunicorn
+try:
+    logger.info("Starting ChilliNexis model initialization...")
+    load_model_and_classes()
+except Exception as e:
+    logger.exception(f"Disease model initialization failed: {e}")
+    
 def validate_with_huggingface(image_bytes):
     """
     Use Local BLIP Model for image validation
