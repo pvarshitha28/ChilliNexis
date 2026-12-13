@@ -1666,12 +1666,16 @@ def api_predict():
         # Reset file pointer after validation
         file.seek(0)
         
+
         # Preprocess image
+        logger.info("PREDICTION STEP 1: Starting image preprocessing")
         img_array, original_img = preprocess_image(file)
-        
+        logger.info("PREDICTION STEP 2: Image preprocessing completed")
+
         # Make prediction
+        logger.info("PREDICTION STEP 3: Starting MobileNetV2 inference")
         prediction_result = predict_disease(img_array)
-        
+        logger.info("PREDICTION STEP 4: MobileNetV2 inference completed")
         # Get disease information (from MongoDB or fallback)
         disease_name = prediction_result['predicted_class']
         disease_data = get_disease_info_from_db(disease_name)
