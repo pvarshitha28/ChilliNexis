@@ -1221,7 +1221,9 @@ def predict_disease(img_array):
         # Handle different model formats
         if hasattr(model, 'predict'):
             # Keras model with predict method
-            predictions = model.predict(img_array, verbose=0)
+            predictions = model(img_array, training=False)
+            if hasattr(predictions, 'numpy'):
+                predictions = predictions.numpy()
         elif callable(model):
             # SavedModel format or lambda function
             result = model(img_array)
