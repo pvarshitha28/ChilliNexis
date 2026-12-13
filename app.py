@@ -14,6 +14,9 @@ from werkzeug.utils import secure_filename
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
+# Limit TensorFlow CPU threads for Render free instance
+tf.config.threading.set_intra_op_parallelism_threads(1)
+tf.config.threading.set_inter_op_parallelism_threads(1)
 from PIL import Image
 import io
 import base64
