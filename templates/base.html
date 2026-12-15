@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% block meta %}{% endblock %}
-    <title>{% block title %}Chilli Care{% endblock %}</title>
+    <title>{% block title %}Chilli Nexis{% endblock %}</title>
     
     <!-- Favicon -->
     <link rel="icon" href="{{ url_for('static', filename='images/Site icon.png') }}" type="image/png">
@@ -16,7 +16,7 @@
     <meta name="theme-color" content="#1a4d2e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Chilli Care">
+    <meta name="apple-mobile-web-app-title" content="Chilli Nexis">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/Site icon.png') }}">
     
     <!-- Google Fonts -->
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=range(1, 1000000) | random) }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/pwa.css', v='2') }}">
     {% block extra_css %}{% endblock %}
 </head>
@@ -36,7 +36,7 @@
         <div class="container">
             <div class="nav-wrapper">
                 <div class="logo">
-                    <img src="{{ url_for('static', filename='images/Chilli Care Logo.png') }}" alt="Chilli Care Logo" class="logo-image">
+                    <img src="{{ url_for('static', filename='images/ChilliNexis_Logo_Transparent.png') }}" alt="ChilliNexis Logo" class="logo-image">
                 </div>
                 
                 <!-- Desktop Navigation -->
@@ -127,7 +127,7 @@
                     <li><a href="/diseases" class="mobile-nav-item"><i class="fas fa-book-medical"></i> Diseases</a></li>
                     <li><a href="/price-prediction" class="mobile-nav-item"><i class="fas fa-coins"></i> Price Prediction</a></li>
                     <li><a href="/about" class="mobile-nav-item"><i class="fas fa-info-circle"></i> About</a></li>
-                    <li><a href="/contact" class="mobile-nav-item"><i class="fas fa-users"></i> out team</a></li>
+                    <li><a href="/contact" class="mobile-nav-item"><i class="fas fa-users"></i> our team</a></li>
                     <li class="mobile-divider"></li>
                     
                     <!-- Mobile Authentication -->
@@ -329,7 +329,7 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="footer-logo">
-                        <img src="{{ url_for('static', filename='images/Chilli Care Logo.png') }}" alt="Chilli Care Logo" class="logo-image">
+                        <img src="{{ url_for('static', filename='images/ChilliNexis_Logo_Transparent.png') }}" alt="ChilliNexis Logo" class="logo-image">
                     </div>
                     <p>AI-powered chilli disease detection for precision agriculture and sustainable farming.</p>
                     <div class="social-links">
