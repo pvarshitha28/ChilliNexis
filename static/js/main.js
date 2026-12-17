@@ -1250,24 +1250,33 @@ healthStatusNote.textContent =
     }
 
     function updateList(elementId, items) {
-        const list = document.getElementById(elementId);
-        list.innerHTML = '';
-        
-        if (items.length === 0) {
-            list.innerHTML = '<li>No information available</li>';
-            return;
-        }
+    const list = document.getElementById(elementId);
+    if (!list) return;
 
-        items.forEach(item => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            list.appendChild(li);
-        });
+    list.innerHTML = '';
+    items = Array.isArray(items) ? items : [];
+
+    if (items.length === 0) {
+        list.innerHTML = '<li>No information available</li>';
+        return;
     }
 
-    function updateProbabilityChart(probabilities) {
-        const chartContainer = document.getElementById('probabilityChart');
-        chartContainer.innerHTML = '';
+    items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+   function updateProbabilityChart(probabilities) {
+    const chartContainer = document.getElementById('probabilityChart');
+
+    if (!chartContainer) {
+        console.warn('Probability chart container not found. Skipping chart.');
+        return;
+    }
+
+    chartContainer.innerHTML = '';
 
         // Sort probabilities
         const sortedProbs = Object.entries(probabilities).sort((a, b) => b[1] - a[1]);

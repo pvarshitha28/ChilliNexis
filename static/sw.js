@@ -181,23 +181,21 @@ self.addEventListener('fetch', (event) => {
         return;
     }
     
-    // Static assets (CSS, JS, fonts) - Cache first
-    if (
-        request.destination === 'style' ||
-        request.destination === 'script' ||
-        request.destination === 'font' ||
-        url.pathname.includes('/static/')
-    ) {
-        event.respondWith(cacheFirstStrategy(request, CACHE_NAME));
-        return;
-    }
-    
-    // HTML pages - Network first with cache fallback
-    if (request.destination === 'document' || request.headers.get('accept')?.includes('text/html')) {
-        event.respondWith(networkFirstStrategy(request));
-        return;
-    }
-    
+   // JavaScript - Network first to prevent outdated scripts
+if (request.destination === 'script') {
+    event.respondWith(networkFirstStrategy(request));
+    return;
+}
+
+// Other static assets - Cache first
+if (
+    request.destination === 'style' ||
+    request.destination === 'font' ||
+    url.pathname.includes('/static/')
+) {
+    event.respondWith(cacheFirstStrategy(request, CACHE_NAME));
+    return;
+}
     // Default: Network first
     event.respondWith(networkFirstStrategy(request));
 });

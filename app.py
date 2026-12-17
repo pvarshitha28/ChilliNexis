@@ -1347,6 +1347,24 @@ def get_disease_info_from_db(disease_name):
                 disease_doc.pop('name', None)
                 disease_doc.pop('created_at', None)
                 disease_doc.pop('updated_at', None)
+
+                # Fill missing fields from the original disease information
+                normalized_name = " ".join(disease_name.lower().split())
+
+                for key, info in DISEASE_INFO.items():
+                    original_name = " ".join(key.lower().split())
+                    display_name = " ".join(
+                        info.get('display_name', '').lower().split()
+                    )
+
+                    if normalized_name == original_name or (
+                        display_name and normalized_name == display_name
+                    ):
+                        for field, value in info.items():
+                            if not disease_doc.get(field):
+                                disease_doc[field] = value
+                        break
+
                 return disease_doc
 
         except Exception as e:
