@@ -70,6 +70,9 @@ except Exception as e:
 
 # Initialize Flask app
 app = Flask(__name__)
+app.config['SMS_ENABLED'] = (
+    os.getenv("ENABLE_SMS", "false").strip().lower() == "true"
+)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'your-secret-key-here-change-in-production')
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 app.config['UPLOAD_FOLDER'] = 'uploads'
@@ -294,202 +297,233 @@ def load_blip_model():
         logger.error(f"âŒ Failed to load BLIP model: {e}")
         return False
 
+
+
 # Disease information database
 DISEASE_INFO = {
+
     "Chilli Whitefly": {
+        "display_name": "Chilli Whitefly",
         "severity": "Medium",
-        "description": "Whiteflies are small, winged insects that suck sap from chilli leaves, causing yellowing, stunted growth, and reduced yield.",
+        "notes": "Whitefly infestation is an insect pest problem. Check leaf undersides for insects and honeydew before confirming.",
+        "description": "Whiteflies are sap-feeding insects that affect chilli plants. Their feeding can cause leaf yellowing, reduced plant growth and honeydew accumulation. They may also transmit viruses associated with chilli leaf curl.",
         "symptoms": [
-            "Presence of small white flies on leaf undersides",
-            "Yellowing and wilting of leaves",
-            "Sticky honeydew secretion on leaves",
-            "Sooty mold growth on honeydew"
+            "Tiny white insects on the undersides of leaves",
+            "Yellowing or weakening of affected leaves",
+            "Sticky honeydew deposits on foliage",
+            "Black sooty mould developing on honeydew",
+            "Reduced plant vigour during heavy infestation"
         ],
         "causes": [
-            "Hot and humid weather conditions",
-            "Poor air circulation",
-            "Overcrowding of plants",
-            "Lack of natural predators"
+            "Whitefly infestation",
+            "Warm weather conditions",
+            "Presence of weeds that host whiteflies",
+            "Overcrowded plants and poor air circulation",
+            "Insufficient pest monitoring"
         ],
         "treatment": [
-            "Use yellow sticky traps to monitor and control populations",
-            "Apply neem oil spray (3-5 ml per liter of water)",
-            "Use insecticidal soap or horticultural oil",
-            "Introduce natural predators like ladybugs",
-            "Maintain proper spacing between plants",
-            "Remove heavily infested leaves"
+            "Inspect leaf undersides to assess infestation",
+            "Use yellow sticky traps to monitor adult whiteflies",
+            "Remove heavily infested plant parts where practical",
+            "Use neem-based products according to their label instructions",
+            "Consider locally approved insecticidal products when necessary",
+            "Seek agricultural advice if infestation is severe"
         ],
         "prevention": [
-            "Regular monitoring of plants",
-            "Ensure good air circulation",
-            "Avoid over-fertilization with nitrogen",
-            "Use reflective mulch to deter whiteflies",
-            "Rotate crops annually"
+            "Inspect plants regularly, especially young leaves",
+            "Maintain appropriate spacing between plants",
+            "Remove weeds that may host whiteflies",
+            "Avoid excessive nitrogen fertilization",
+            "Use insect-proof nursery nets where appropriate",
+            "Monitor nearby crops for whitefly activity"
         ],
         "organic_solutions": [
-            "Neem oil spray (organic pesticide)",
-            "Garlic and chili spray mixture",
-            "Soap water solution",
-            "Beneficial insects (ladybugs, lacewings)"
+            "Neem-based pest management products",
+            "Yellow sticky traps for monitoring",
+            "Encourage beneficial insects such as lacewings",
+            "Remove heavily infested leaves where practical",
+            "Maintain field sanitation"
         ]
     },
+
     "Chilli Yellowish": {
-        "severity": "High",
-        "description": "Leaf yellowing (chlorosis) in chilli plants can result from nutrient deficiencies, water stress, or viral infections.",
+        "display_name": "Chilli Leaf Yellowing",
+        "severity": "Variable",
+        "notes": "Leaf yellowing is a symptom, not a confirmed disease. Identify the underlying cause before selecting treatment.",
+        "description": "Yellowing of chilli leaves, also called chlorosis, can occur due to nutrient deficiencies, unsuitable soil conditions, water stress, root damage or pest and disease problems.",
         "symptoms": [
             "Yellowing of older or younger leaves",
-            "Stunted plant growth",
-            "Reduced fruit production",
-            "Leaf drop in severe cases"
+            "Yellowing between leaf veins",
+            "Pale or uneven leaf colour",
+            "Reduced plant growth",
+            "Leaf dropping in severe cases"
         ],
         "causes": [
-            "Nitrogen deficiency",
-            "Iron deficiency (chlorosis)",
-            "Overwatering or underwatering",
+            "Nitrogen or other nutrient deficiencies",
+            "Iron deficiency or nutrient availability problems",
+            "Excessive or insufficient watering",
             "Poor soil drainage",
-            "Viral infections",
-            "Root damage"
+            "Root damage",
+            "Pest or viral infections"
         ],
         "treatment": [
-            "Test soil pH and nutrient levels",
-            "Apply balanced NPK fertilizer (19-19-19)",
-            "For iron deficiency: Apply chelated iron",
-            "Improve drainage if waterlogged",
-            "Adjust watering schedule",
-            "Remove infected plants if viral"
+            "Examine whether yellowing affects older or younger leaves",
+            "Check soil moisture and drainage",
+            "Test soil pH and nutrient availability",
+            "Apply nutrients based on identified deficiencies",
+            "Improve drainage in waterlogged soil",
+            "Inspect plants for pests and disease symptoms",
+            "Seek expert advice if yellowing continues"
         ],
         "prevention": [
-            "Maintain soil pH between 6.0-6.8",
-            "Regular fertilization schedule",
-            "Proper watering practices",
-            "Ensure good drainage",
-            "Use disease-free seedlings",
-            "Mulch to maintain soil moisture"
+            "Maintain balanced soil fertility",
+            "Avoid excessive fertilizer application",
+            "Provide consistent irrigation",
+            "Ensure proper field drainage",
+            "Use healthy seedlings",
+            "Monitor plants for early changes in leaf colour"
         ],
         "organic_solutions": [
-            "Compost tea application",
-            "Seaweed extract for micronutrients",
-            "Bone meal for phosphorus",
-            "Fish emulsion for nitrogen",
-            "Epsom salt for magnesium"
+            "Well-decomposed compost to improve soil health",
+            "Neem cake as a soil amendment",
+            "Organic matter to improve soil structure",
+            "Suitable organic nutrient sources based on soil needs",
+            "Mulching to help maintain soil moisture"
         ]
     },
+
     "Chilli healthy": {
+        "display_name": "Healthy Chilli Plant",
         "severity": "None",
-        "description": "Your chilli plant is healthy! Continue maintaining good agricultural practices.",
+        "notes": "The analysed image shows no obvious abnormality. This does not guarantee that the entire plant is disease-free.",
+        "description": "The analysed chilli leaf image shows no obvious visible disease symptoms. Continue regular crop monitoring and maintain suitable growing conditions.",
         "symptoms": [
-            "Vibrant green leaves",
-            "Strong stem structure",
-            "Active growth",
-            "Good fruit production"
+            "Generally uniform green leaf colour",
+            "No obvious disease lesions in the analysed image",
+            "No clear signs of severe leaf distortion",
+            "Normal-looking leaf structure",
+            "No obvious visible pest damage"
         ],
         "causes": [
-            "Proper care and maintenance",
-            "Adequate nutrients and water",
-            "Disease-free environment"
+            "Suitable growing conditions",
+            "Balanced nutrient availability",
+            "Appropriate irrigation",
+            "Effective crop maintenance",
+            "Absence of obvious symptoms in the analysed image"
         ],
         "treatment": [
-            "No treatment needed - continue current care routine"
+            "No specific disease treatment is indicated by this image",
+            "Continue appropriate irrigation",
+            "Maintain balanced nutrient management",
+            "Inspect the entire plant regularly"
         ],
         "prevention": [
-            "Continue regular monitoring",
-            "Maintain consistent watering schedule",
-            "Apply balanced fertilizer monthly",
-            "Prune dead or damaged leaves",
-            "Monitor for early signs of pests/diseases"
+            "Monitor leaves, stems and fruits regularly",
+            "Maintain proper plant spacing",
+            "Use healthy planting material",
+            "Avoid waterlogging",
+            "Maintain field sanitation",
+            "Check periodically for early pest and disease symptoms"
         ],
         "organic_solutions": [
-            "Organic compost application",
-            "Mulching to retain moisture",
-            "Companion planting (basil, marigold)",
-            "Neem oil as preventive spray"
+            "Apply well-decomposed compost when needed",
+            "Use organic mulch to conserve soil moisture",
+            "Maintain soil organic matter",
+            "Encourage beneficial insects",
+            "Use preventive pest management only when appropriate"
         ]
     },
+
     "Chilli Anthacnose": {
+        "display_name": "Chilli Anthracnose",
         "severity": "High",
-        "description": "Anthracnose is a serious fungal disease causing fruit rot and significant yield losses in chilli plants.",
+        "notes": "Anthracnose is commonly associated with Colletotrichum species. Fruit inspection and laboratory or expert confirmation may be needed.",
+        "description": "Chilli anthracnose is a fungal disease commonly associated with Colletotrichum species. It can cause sunken fruit lesions, fruit rot and deterioration of market quality, particularly under warm and humid conditions.",
         "symptoms": [
-            "Circular, sunken lesions on fruits",
-            "Dark brown to black spots with concentric rings",
-            "Pink to orange spore masses in wet conditions",
-            "Premature fruit drop",
-            "Leaf spots with yellow halos"
+            "Circular or irregular sunken lesions on fruits",
+            "Dark brown or black spots on affected fruits",
+            "Concentric markings around some lesions",
+            "Pink or orange spore masses under humid conditions",
+            "Premature fruit deterioration",
+            "Possible leaf spots and twig dieback"
         ],
         "causes": [
-            "Colletotrichum fungal species",
-            "Warm, humid weather (25-30Â°C)",
-            "Heavy rainfall or overhead irrigation",
-            "Infected seeds or plant debris",
-            "Wounds on fruits or leaves"
+            "Infection by Colletotrichum fungal species",
+            "Warm and humid environmental conditions",
+            "Prolonged moisture on plant surfaces",
+            "Infected seeds or crop residues",
+            "Spread through rain splash and contaminated plant material"
         ],
         "treatment": [
-            "Remove and destroy infected fruits and plant parts",
-            "Apply copper-based fungicides (Bordeaux mixture)",
-            "Use systemic fungicides (Carbendazim, Mancozeb)",
-            "Improve air circulation around plants",
-            "Avoid overhead irrigation",
-            "Apply fungicide sprays every 7-10 days"
+            "Remove and safely dispose of infected fruits",
+            "Remove severely affected plant material",
+            "Avoid overhead irrigation where possible",
+            "Improve air circulation through suitable plant spacing",
+            "Use locally approved fungicides according to label directions",
+            "Consult an agricultural expert for severe infections"
         ],
         "prevention": [
-            "Use disease-resistant varieties",
-            "Ensure proper spacing (45-60 cm)",
-            "Avoid working with plants when wet",
-            "Practice crop rotation (3-4 years)",
-            "Use drip irrigation instead of sprinklers",
-            "Remove plant debris after harvest",
-            "Treat seeds with hot water (50Â°C for 25 min)"
+            "Use healthy seeds and planting material",
+            "Select suitable resistant or tolerant varieties where available",
+            "Maintain proper plant spacing",
+            "Avoid prolonged leaf and fruit wetness",
+            "Practice crop rotation",
+            "Remove infected crop residues",
+            "Maintain field sanitation"
         ],
         "organic_solutions": [
-            "Neem oil spray (2-3 times per week)",
-            "Baking soda solution (1 tbsp per liter)",
-            "Garlic extract spray",
-            "Trichoderma-based bio-fungicides",
-            "Copper sulfate (organic approved)"
+            "Use Trichoderma-based products where locally recommended",
+            "Maintain soil organic matter",
+            "Remove and dispose of infected fruits",
+            "Use disease-free planting material",
+            "Improve field sanitation and moisture management"
         ]
     },
+
     "Chilli Leaf Curl Virus": {
+        "display_name": "Chilli Leaf Curl Virus",
         "severity": "Very High",
-        "description": "Chilli Leaf Curl Virus (ChLCV) is a devastating viral disease transmitted by whiteflies, causing severe crop losses.",
+        "notes": "Leaf curling can also result from mites, thrips or environmental stress. Whitefly inspection and expert confirmation help distinguish causes.",
+        "description": "Chilli leaf curl disease is commonly associated with begomoviruses transmitted by whiteflies. Infected plants may develop curled and distorted leaves, shortened growth and reduced fruit production. There is no direct cure for an established viral infection.",
         "symptoms": [
             "Upward or downward curling of leaves",
             "Leaf puckering and distortion",
             "Yellowing of leaf veins",
-            "Severe stunting of plant growth",
-            "Reduced flowering and fruit set",
-            "Small, deformed fruits"
+            "Reduced leaf size",
+            "Shortened internodes and stunted growth",
+            "Reduced flowering and fruit formation",
+            "Small or deformed fruits"
         ],
         "causes": [
-            "Begomovirus transmitted by whiteflies",
-            "Infected seedlings or transplants",
-            "High whitefly populations",
-            "Warm weather (25-35Â°C)",
-            "Contaminated agricultural tools"
+            "Begomovirus infection",
+            "Transmission by infected whiteflies",
+            "Infected seedlings or planting material",
+            "Presence of alternate host weeds",
+            "High whitefly populations around the crop"
         ],
         "treatment": [
-            "NO CURE - Remove infected plants immediately",
-            "Control whitefly vectors aggressively",
-            "Apply systemic insecticides (Imidacloprid)",
-            "Use yellow sticky traps",
-            "Isolate healthy plants from infected areas",
-            "Disinfect tools with 10% bleach solution"
+            "Inspect plants for whiteflies and other possible causes of leaf curling",
+            "Remove severely affected plants where viral infection is confirmed",
+            "Manage whitefly populations using locally recommended methods",
+            "Use yellow sticky traps for whitefly monitoring",
+            "Remove weeds that may act as alternate hosts",
+            "Seek agricultural expert advice for confirmation"
         ],
         "prevention": [
-            "Use virus-free certified seeds/seedlings",
-            "Install insect-proof nets (50-mesh) in nursery",
-            "Plant trap crops (marigold) around field edges",
-            "Rogue out infected plants early",
-            "Control weeds (alternate hosts)",
-            "Avoid planting near infected fields",
-            "Use reflective mulch to repel whiteflies",
-            "Monitor whitefly populations weekly"
+            "Use healthy and certified planting material",
+            "Monitor whitefly populations regularly",
+            "Use insect-proof nursery protection where appropriate",
+            "Remove infected plants early when confirmed",
+            "Control weeds around the field",
+            "Maintain field sanitation",
+            "Consider resistant or tolerant varieties where available"
         ],
         "organic_solutions": [
-            "Neem oil spray (controls whiteflies)",
-            "Garlic and chili spray",
-            "Soap water solution for whiteflies",
-            "Introduce predatory insects",
-            "Use kaolin clay as a barrier",
-            "Plant resistant varieties if available"
+            "Neem-based products for whitefly management",
+            "Yellow sticky traps for monitoring",
+            "Encourage beneficial insects that feed on whiteflies",
+            "Remove confirmed infected plants",
+            "Maintain weed-free field surroundings"
         ]
     }
 }
@@ -689,17 +723,36 @@ def send_sms_alert(phone_number, disease_name, confidence):
 
 
 
+
 @app.route('/api/send-sms', methods=['POST'])
 def api_send_sms():
-    """API endpoint to send/simulate an SMS alert"""
+    """API endpoint for authorized demonstration SMS alerts"""
     try:
-        data = request.get_json()
+        # SMS must be explicitly enabled
+        if os.getenv("ENABLE_SMS", "false").strip().lower() != "true":
+            return jsonify({
+                'success': False,
+                'error': 'SMS functionality is currently disabled.'
+            }), 403
+
+        data = request.get_json(silent=True) or {}
         phone_number = data.get('phone_number')
         disease_name = data.get('disease_name')
         confidence = data.get('confidence', 0)
 
         if not phone_number or not disease_name:
-            return jsonify({'success': False, 'error': 'phone_number and disease_name are required'}), 400
+            return jsonify({
+                'success': False,
+                'error': 'phone_number and disease_name are required'
+            }), 400
+
+        # Allow SMS only to the authorized demonstration number
+        demo_phone = os.getenv("DEMO_SMS_PHONE", "").strip()
+        if not demo_phone or str(phone_number).strip() != demo_phone:
+            return jsonify({
+                'success': False,
+                'error': 'SMS is restricted to the authorized demo number.'
+            }), 403
 
         result = send_sms_alert(phone_number, disease_name, confidence)
         return jsonify(result)
@@ -707,6 +760,7 @@ def api_send_sms():
     except Exception as e:
         logger.error(f"SMS route error: {e}")
         return jsonify({'success': False, 'error': str(e)}), 500
+
 def load_model_and_classes():
     """Load the trained model and class names"""
     global model, class_names
@@ -1281,23 +1335,42 @@ def predict_disease(img_array):
         raise
 
 
+
 def get_disease_info_from_db(disease_name):
-    """Get disease information from MongoDB (with fallback to DISEASE_INFO dict)"""
+    """Get disease information from MongoDB, with dictionary fallback."""
+
     if mongodb and mongodb.connected:
         try:
             disease_doc = mongodb.get_disease(disease_name)
             if disease_doc:
-                # Remove MongoDB _id field
                 disease_doc.pop('_id', None)
                 disease_doc.pop('name', None)
                 disease_doc.pop('created_at', None)
                 disease_doc.pop('updated_at', None)
                 return disease_doc
+
         except Exception as e:
             logger.warning(f"MongoDB query failed, using fallback: {e}")
-    
-    # Fallback to dictionary
-    return DISEASE_INFO.get(disease_name, {})
+
+    # Fallback to dictionary lookup
+    if not isinstance(disease_name, str):
+        return {}
+
+    normalized_name = " ".join(disease_name.lower().split())
+
+    for key, info in DISEASE_INFO.items():
+        original_name = " ".join(key.lower().split())
+        display_name = " ".join(
+            info.get('display_name', '').lower().split()
+        )
+
+        if normalized_name == original_name or (
+            display_name and normalized_name == display_name
+        ):
+            return info
+
+    return {}
+
 
 
 def save_prediction_to_mongo(prediction_result, validation_method, validation_message,
@@ -1682,8 +1755,12 @@ def api_predict():
         prediction_result = predict_disease(img_array)
         logger.info("PREDICTION STEP 4: MobileNetV2 inference completed")
         # Get disease information (from MongoDB or fallback)
+        
         disease_name = prediction_result['predicted_class']
         disease_data = get_disease_info_from_db(disease_name)
+
+        print("DISEASE DATA SOURCE CHECK:", disease_data.get('display_name'))
+        print("DISEASE NOTES:", disease_data.get('notes'))
         
         # Save prediction to MongoDB (capture real client IP)
         user_ip = get_client_ip()
@@ -1812,7 +1889,74 @@ def health_check():
     
     return jsonify(health_data)
 
+@app.route('/assistant')
+def assistant():
+    """Gemini Assistant page"""
+    return render_template('assistant.html', active_page='assistant')
+@app.route('/api/chat', methods=['POST'])
+def api_gemini_chat():
+    """Gemini Assistant chat API"""
 
+    if not GEMINI_API_KEYS:
+        return jsonify({'error': 'Gemini API is not configured.'}), 503
+
+    data = request.get_json(silent=True) or {}
+    message = str(data.get('message', '')).strip()
+
+    if not message:
+        return jsonify({'error': 'Please enter a message.'}), 400
+
+    if len(message) > 2000:
+        return jsonify({'error': 'Message is too long. Please keep it under 2000 characters.'}), 400
+
+    system_prompt = """
+    You are the ChilliNexis Agricultural Assistant.
+    Help users with chilli cultivation, chilli plant health, disease symptoms,
+    prevention, and organic treatment methods.
+
+    Give simple, practical, farmer-friendly answers.
+    Focus on chilli plants. If a question is unrelated to agriculture,
+    politely guide the user back to your agricultural role.
+
+    Do not claim certainty when symptoms could have multiple causes.
+    Do not invent market prices or scientific facts.
+    For serious crop problems, recommend consulting a local agricultural expert.
+    """
+
+    try:
+        client = genai.Client(api_key=GEMINI_API_KEYS[0])
+        models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash']
+        response = None
+
+        for model_name in models:
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=system_prompt + "\n\nUser question: " + message
+                )
+                break
+            except Exception:
+                logger.exception("Gemini model %s failed", model_name)
+
+        if response is None:
+            return jsonify({
+                'error': 'The assistant is temporarily unavailable. Please try again later.'
+            }), 503
+
+        
+        
+
+        reply = (response.text or '').strip()
+
+        if not reply:
+            return jsonify({'error': 'I could not generate a response. Please try again.'}), 500
+
+        return jsonify({'reply': reply})
+
+    except Exception:
+        logger.exception("Gemini Assistant API error")
+        return jsonify({'error': 'The assistant is temporarily unavailable. Please try again later.'}), 500
+ 
 @app.route('/about')
 def about():
     """About page"""

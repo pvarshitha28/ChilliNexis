@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% set active_page = 'assistant' %}
+
+{% block title %}Nexi (Assistant) | ChilliNexis{% endblock %}
+{% block extra_css %}
+<style>
+    .assistant-page {
+        padding: 50px 20px;
+        min-height: 75vh;
+        background: #f4f8f4;
+    }
+
+
+/* Assistant Chat Card */
+.assistant-chat {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #d5ead9;
+    border: 1px solid #b8d7bf;;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(20, 75, 48, 0.10);
+}
+
+/* Welcome Area */
+.assistant-welcome {
+    text-align: center;
+    padding: 20px 10px 45px;
+}
+
+.assistant-welcome > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e5f4e9;
+    color: #20734a;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.assistant-welcome h2 {
+    color: #164c32;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.assistant-welcome p {
+    color: #718078;
+    font-size: 15px;
+}
+
+/* Chat Messages */
+.assistant-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.assistant-message {
+    max-width: 80%;
+    padding: 13px 18px;
+    border-radius: 16px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.assistant-message.user {
+    align-self: flex-end;
+    background: #176b45;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.assistant-message.bot {
+    align-self: flex-start;
+    background: #edf5ef;
+    color: #294b39;
+    border-bottom-left-radius: 4px;
+}
+
+/* Chat Input */
+.assistant-input-area {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.assistant-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    background: #fbfdfb;
+}
+
+.assistant-input-area input:focus {
+    border-color: #24794e;
+    box-shadow: 0 0 0 3px rgba(36, 121, 78, 0.1);
+}
+
+.assistant-input-area button {
+    padding: 15px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #176b45;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.assistant-input-area button:hover {
+    background: #105638;
+}
+
+/* Disclaimer */
+.assistant-disclaimer {
+    margin-top: 22px;
+    text-align: center;
+    color: #89958d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+    .assistant-chat {
+        padding: 22px 16px;
+    }
+
+    .assistant-input-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .assistant-input-area button {
+        width: 100%;
+    }
+
+    .assistant-message {
+        max-width: 95%;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Assistant Hero Header -->
+<section class="about-hero">
+    <div class="container about-hero-inner">
+        <div class="about-hero-copy">
+            <span class="about-eyebrow">
+                <i class="fas fa-seedling"></i>
+                CHILLINEXIS INTELLIGENCE
+            </span>
+            <h1>Nexi(Assistant)</h1>
+            <p><p>Your smart companion for chilli crop health, disease guidance and sustainable farming.</p></p>
+        </div>
+        <div class="about-hero-icon" aria-hidden="true">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Assistant Chat Section -->
+<section class="assistant-page">
+    <div class="container">
+        <div class="assistant-chat">
+            <div class="assistant-welcome">
+                <i class="fas fa-robot"></i>
+                <h2>Your Chilli Farming Assistant</h2>
+                <p>Explore disease symptoms, organic remedies, crop management and practical tips for healthier chilli plants.</p>
+            </div>
+
+            <div class="assistant-messages" id="assistantMessages"></div>
+
+            <form class="assistant-input-area" id="assistantForm">
+                <input
+                    type="text"
+                    id="assistantInput"
+                    placeholder="Ask something about your chilli plants..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="assistantSend">
+                    <i class="fas fa-paper-plane"></i>
+                    Send
+                </button>
+            </form>
+
+            <p class="assistant-disclaimer">
+                <i class="fas fa-info-circle"></i>
+                AI-generated agricultural guidance may not always be accurate.
+                Verify important treatment decisions with an agricultural expert.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('assistantForm');
+    const input = document.getElementById('assistantInput');
+    const messages = document.getElementById('assistantMessages');
+    const sendButton = document.getElementById('assistantSend');
+    const welcome = document.querySelector('.assistant-welcome');
+
+    const conversation = [];
+
+    function addMessage(text, sender) {
+        const message = document.createElement('div');
+        message.className = 'assistant-message ' + sender;
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const message = input.value.trim();
+        if (!message) return;
+
+        welcome.style.display = 'none';
+        addMessage(message, 'user');
+        conversation.push({ role: 'user', content: message });
+
+        input.value = '';
+        input.disabled = true;
+        sendButton.disabled = true;
+        sendButton.textContent = 'Thinking...';
+
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Something went wrong.');
+            }
+
+            addMessage(data.reply, 'bot');
+            conversation.push({ role: 'assistant', content: data.reply });
+
+        } catch (error) {
+            addMessage(error.message || 'Unable to connect. Please try again.', 'bot');
+        } finally {
+            input.disabled = false;
+            sendButton.disabled = false;
+            sendButton.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+            input.focus();
+        }
+    });
+});
+</script>
+{% endblock %}
+

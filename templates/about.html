@@ -19,7 +19,7 @@
             <p>Discover how intelligent disease detection and agricultural market insights can support healthier chilli crops and informed farming decisions.</p>
         </div>
         <div class="about-hero-icon" aria-hidden="true">
-            <i class="fas fa-leaf"></i>
+            <i class="fas fa-seedling"></i>
         </div>
     </div>
 </section>
@@ -32,7 +32,7 @@
                 ChilliNexis is developed using deep learning and computer vision to help identify chilli plant diseases through leaf image analysis. The platform aims to make disease detection faster and more accessible by helping users recognize plant conditions at an early stage. It also incorporates chilli market price insights to help farmers understand market trends and make better-informed decisions about their crops. By bringing intelligent disease detection and agricultural market information together in one platform, ChilliNexis aims to support crop health management, reduce potential losses, and encourage smarter, data-driven farming practices.
             </p>
             <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700); margin-bottom: 2rem;">
-                ChilliNexis uses a deep learning-based Convolutional Neural Network (CNN) to identify five classes of chilli plant conditions from leaf images. The platform also provides chilli market price insights to support crop health management and informed farming decisions.
+                ChilliNexis uses transfer learning with the MobileNetV2 architecture to classify five classes of chilli plant conditions from leaf images. The system analyzes uploaded leaf images and provides prediction results to support early identification of chilli plant health conditions. It also integrates agricultural market price insights to support informed farming decisions.
             </p>
 
             <h2 style="font-size: 1.7rem; font-weight: 600; margin: 3rem 0 2rem; color: var(--gray-900);">Technology Stack</h2>
@@ -42,7 +42,7 @@
                         <i class="fas fa-brain"></i> Deep Learning
                     </h3>
                     <p style="color: var(--gray-600); line-height: 1.6;">
-                        Python, TensorFlow, Keras, and a Convolutional Neural Network (CNN) for chilli plant condition detection.
+                        Python, TensorFlow, Keras, and MobileNetV2 with transfer learning for chilli plant condition detection.
                     </p>
                 </div>
                 <div style="padding: 1.5rem; background: var(--gray-50); border-radius: var(--radius-lg); border-left: 4px solid var(--primary-color);">
@@ -69,28 +69,28 @@
                     <span style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; flex-shrink: 0; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;"><i class="fas fa-1"></i></span>
                     <div>
                         <strong style="font-size: 1.125rem; color: var(--gray-900);">Chilli Whitefly</strong>
-                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Sap-sucking insect infestation causing yellowing, stunted growth, and virus transmission</p>
+                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Sap-sucking pest that weakens plants and may spread viral infections.</p>
                     </div>
                 </li>
                 <li style="padding: 1rem; margin-bottom: 1rem; background: var(--gray-50); border-radius: var(--radius-md); display: flex; align-items: flex-start; gap: 1rem;">
                     <span style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; flex-shrink: 0; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;"><i class="fas fa-2"></i></span>
                     <div>
-                        <strong style="font-size: 1.125rem; color: var(--gray-900);">Chilli Yellowish (Chlorosis)</strong>
-                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Leaf yellowing caused by nutrient deficiency, viral infection, or root stress</p>
+                        <strong style="font-size: 1.125rem; color: var(--gray-900);">Chilli Yellowish</strong>
+                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Leaf Leaf discoloration associated with nutrient deficiencies or plant stress.</p>
                     </div>
                 </li>
                 <li style="padding: 1rem; margin-bottom: 1rem; background: var(--gray-50); border-radius: var(--radius-md); display: flex; align-items: flex-start; gap: 1rem;">
                     <span style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; flex-shrink: 0; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;"><i class="fas fa-3"></i></span>
                     <div>
                         <strong style="font-size: 1.125rem; color: var(--gray-900);">Chilli Anthracnose</strong>
-                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Fungal disease caused by <em>Colletotrichum</em> spp., leading to fruit rot and significant yield loss</p>
+                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Fungal infection that causes dark lesions and fruit rot.</p>
                     </div>
                 </li>
                 <li style="padding: 1rem; margin-bottom: 1rem; background: var(--gray-50); border-radius: var(--radius-md); display: flex; align-items: flex-start; gap: 1rem;">
                     <span style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; flex-shrink: 0; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;"><i class="fas fa-4"></i></span>
                     <div>
                         <strong style="font-size: 1.125rem; color: var(--gray-900);">Chilli Leaf Curl Virus</strong>
-                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Begomovirus transmitted by whiteflies, causing severe leaf curling and crop failure</p>
+                        <p style="margin: 0.25rem 0 0; color: var(--gray-600);">Plant exhibiting normal leaf appearance and healthy growth characteristics.</p>
                     </div>
                 </li>
                 <li style="padding: 1rem; background: var(--primary-light); border-radius: var(--radius-md); display: flex; align-items: flex-start; gap: 1rem;">
@@ -109,7 +109,7 @@
                     <div style="color: var(--gray-600);">Test Accuracy</div>
                 </div>
                 <div style="text-align: center; padding: 2rem; background: var(--gray-50); border-radius: var(--radius-lg);">
-                    <div style="font-size: 2.8rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem;">93.15%</div>
+                    <div style="font-size: 2.8rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem;">92.94%</div>
                     <div style="color: var(--gray-600);">Precision</div>
                 </div>
                 <div style="text-align: center; padding: 2rem; background: var(--gray-50); border-radius: var(--radius-lg);">
@@ -117,7 +117,7 @@
                     <div style="color: var(--gray-600);">Recall</div>
                 </div>
                 <div style="text-align: center; padding: 2rem; background: var(--gray-50); border-radius: var(--radius-lg);">
-                    <div style="font-size: 2.8rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem;">0.9252</div>
+                    <div style="font-size: 2.8rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem;">92.08%</div>
                     <div style="color: var(--gray-600);">F1-Score</div>
                 </div>
             </div>
@@ -145,17 +145,27 @@
                         <i class="fas fa-robot"></i> Gemini AI Advice
                     </h3>
                     <p style="color: var(--gray-600); line-height: 1.6;">
-                        Every diagnosis is enriched by Google Gemini AI, providing detailed causes, treatment steps, and preventive recommendations tailored to the detected condition.
+                        The Gemini-powered assistant helps users understand chilli plant health concerns by providing AI-generated guidance, possible causes, treatment suggestions, and preventive practices through an interactive chat interface.
+                    </p>
+                </div>
+                <div style="padding: 1.5rem; background: var(--gray-50); border-radius: var(--radius-lg); border-left: 4px solid var(--primary-color);">
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--gray-900);">
+                        <i class="fas fa-sms"></i> SMS Disease Alerts
+                    </h3>
+                    <p style="color: var(--gray-600); line-height: 1.6;">
+                       Sends SMS notifications to a configured recipient when a chilli plant disease is detected, including the detected condition and prediction confidence to support timely awareness.
                     </p>
                 </div>
             </div>
 
-            <h2 style="font-size: 1.7rem; font-weight: 600; margin: 3rem 0 2rem; color: var(--gray-900);">Contact & Support</h2>
-            <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700); margin-bottom: 2rem;">
-                For questions, bug reports, or feature requests, contact us via our 
-                <a href="/contact"><strong>Contact page</strong></a> or reach us directly at 
-                <strong></strong>.
-            </p>
+           
+            <h2 style="font-size: 1.7rem; font-weight: 600; margin: 3rem 0 2rem; color: var(--gray-900);">Help & Guidance</h2>
+
+           <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700); margin-bottom: 2rem;">
+               For assistance with chilli plant health concerns, disease information, and agricultural guidance, users can explore the
+               <a href="/assistant"><strong>Gemini Assistant</strong></a>
+               available on ChilliNexis.
+            </p> 
         </div>
     </section>
     

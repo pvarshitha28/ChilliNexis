@@ -4018,3 +4018,163 @@ button {
 #chatbase-bubble-window {
     display: none !important;
 }
+
+
+/* ================================
+   CHILLINEXIS GEMINI ASSISTANT
+================================ */
+
+.assistant-page {
+    min-height: 75vh;
+    padding: 50px 20px;
+    background: #f4f8f4;
+}
+
+.assistant-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.assistant-eyebrow {
+    color: #287447;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.assistant-header h1 {
+    color: #174c2d;
+    font-size: 32px;
+    margin: 15px 0 10px;
+}
+
+.assistant-header p {
+    color: #66776b;
+}
+
+.assistant-chat {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #dce9df;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(20, 70, 40, 0.08);
+}
+
+.assistant-welcome {
+    text-align: center;
+    padding: 35px 15px;
+    color: #42634d;
+}
+
+.assistant-welcome > i {
+    font-size: 38px;
+    color: #287447;
+}
+
+.assistant-welcome h2 {
+    color: #174c2d;
+    margin: 15px 0 8px;
+}
+
+.assistant-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 10px 5px;
+}
+
+.assistant-message {
+    max-width: 80%;
+    padding: 13px 17px;
+    border-radius: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.assistant-message.user {
+    align-self: flex-end;
+    background: #1f6b3d;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.assistant-message.bot {
+    align-self: flex-start;
+    background: #edf5ef;
+    color: #243c2c;
+    border-bottom-left-radius: 4px;
+}
+
+.assistant-input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.assistant-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #cbdccf;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.assistant-input-area input:focus {
+    border-color: #287447;
+}
+
+.assistant-input-area button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #1f6b3d;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.assistant-input-area button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.assistant-disclaimer {
+    margin-top: 20px;
+    color: #7a887d;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .assistant-page {
+        padding: 30px 12px;
+    }
+
+    .assistant-chat {
+        padding: 16px;
+    }
+
+    .assistant-header h1 {
+        font-size: 25px;
+    }
+
+    .assistant-message {
+        max-width: 92%;
+    }
+
+    .assistant-input-area {
+        flex-direction: column;
+    }
+
+    .assistant-input-area button {
+        width: 100%;
+    }
+}

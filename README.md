@@ -1,290 +1,217 @@
-# ChilliNexis: An Integrated Deep Learning Framework for Chilli Plant Disease Detection and Agricultural Decision Support
+# 🌶️ ChilliNexis – An Integrated Deep Learning System for Chilli Plant Disease Detection and Agricultural Decision Support
 
-**Domain:** Artificial Intelligence, Deep Learning, Machine Learning, Computer Vision, and AgriTech
+**ChilliNexis** is an AI-powered agricultural support system designed to help identify chilli plant diseases and provide useful crop-care insights. It uses deep learning and a web-based interface to analyze chilli leaf images, estimate disease severity, and provide organic treatment recommendations.
 
-## 🌶️ Project Overview
+The platform also includes market price insights, plant health prognosis, and optional SMS alerts to support informed agricultural decision-making.
 
-ChilliNexis is an integrated agricultural technology framework that applies deep learning and computer vision to chilli plant disease detection. The application enables users to submit chilli leaf images for classification and access supporting disease information through a web-based interface.
+## 🚀 Key Features
 
-The framework combines image-based disease classification, user management, prediction history, analytics, a disease reference guide, and agricultural market-data exploration. It is designed to support technology-assisted crop monitoring and provide a foundation for agricultural decision support.
+### 🌿 1. Chilli Disease Detection
 
-ChilliNexis brings together artificial intelligence, web development, and agricultural data processing to explore practical applications of intelligent systems in chilli cultivation.
+- Deep learning-based disease classification using **MobileNetV2 Transfer Learning**.
+- Upload chilli leaf images for automated analysis.
+- Supports five classification categories:
+  - Chilli Whitefly
+  - Chilli Yellowish
+  - Chilli Anthacnose
+  - Chilli Leaf Curl Virus
+  - Chilli Healthy
 
-## 📚 Dataset
+### 🩺 2. Disease and Health Analysis
 
-**Dataset:** [Preprocessed Chilli Disease Dataset — Kaggle](https://www.kaggle.com/datasets/ravindubandara3002/preprocessed-chilli-disease-dataset)
+- Displays the predicted disease and model confidence.
+- Provides disease severity information.
+- Presents symptoms and relevant disease details.
+- Helps users understand the condition of their chilli plants.
 
-The project uses a trained deep learning model configured to classify chilli leaf images into five categories. Model performance depends on dataset quality, preprocessing, class representation, and the similarity between training images and real-world images.
+### 🌱 3. Organic Treatment Recommendations
 
-Large trained model files are not included in this public repository and must be supplied separately in the location expected by the application.
+- Provides organic treatment suggestions for detected diseases.
+- Includes preventive care recommendations.
+- Supports more informed and sustainable crop management.
 
-## 🎯 Features
+### 📊 4. Plant Health Prognosis
 
-### Core Detection
+- Provides plant health and prognosis insights.
+- Helps users understand the condition of their chilli plants.
 
-- **Deep Learning-Based Disease Detection** — Classifies uploaded chilli leaf images using a trained model.
-- **Image Upload** — Provides an interface for submitting chilli leaf images for analysis.
-- **Camera Capture** — Supports browser-based image capture where enabled by the application.
-- **Image Validation** — Supports AI-assisted image validation where the required service and credentials are configured.
-- **Five Classification Categories** — Chilli Whitefly, Chilli Yellowish, Chilli Healthy, Chilli Anthracnose, and Chilli Leaf Curl Virus.
-- **Prediction Results** — Presents the classification output and associated confidence information where supported by the model and interface.
-- **Disease Information** — Provides supporting disease details to help users interpret classification results.
+### 💹 5. Market Price Prediction
 
-### User System
+- Provides chilli market price insights using agricultural market data.
+- Includes market-related analysis to support better selling decisions.
 
-- **User Authentication** — Registration and login functionality where configured.
-- **Session Management** — Supports authenticated user sessions.
-- **Prediction History** — Provides access to previous predictions where persistence is enabled.
-- **Account Management** — Supports configured user account operations.
+### 📩 6. SMS Alert System
 
-### Admin Dashboard
+- Integrates SMS notifications using the Fast2SMS API.
+- Supports disease alert notifications with prediction information.
+- SMS functionality can be enabled or disabled through environment configuration.
+- Restricted to an authorized demonstration number when enabled.
 
-- **Administrative Panel** — Provides access to configured administrative functionality.
-- **User Management** — Supports user-related administration where implemented.
-- **Prediction Analytics** — Provides access to available prediction statistics.
-- **Disease Information Management** — Supports configured disease-data management features.
-- **Contact Message Management** — Supports contact submissions where enabled.
-- **Notifications** — Provides notification functionality where configured and tested.
+### 🤖 7. AI Assistant
 
-### Information Pages
+- Includes an AI assistant interface for agricultural queries.
 
-- **Disease Reference Guide** — Provides information about chilli diseases and pests available in the application.
-- **Analytics Page** — Presents available detection statistics and visualisations.
-- **Contact Page** — Provides a way for users to submit enquiries where configured.
-- **About and FAQ Pages** — Offers supporting project information.
+### 📱 8. User-Friendly Web Interface
 
-### Agricultural Market Data
+- Responsive web-based application.
+- Image upload and analysis interface.
+- Dedicated pages for diseases, analytics, market prices, and project information.
 
-- **Market-Data Processing** — Loads and queries stored agricultural market records.
-- **Commodity Information** — Supports exploration of available market data.
-- **Future Market Intelligence** — Provides a foundation for adding verified live market feeds, state-specific comparisons, and price forecasting.
+## 🛠️ Technology Stack
 
-**Note:** The bundled market data is historical. It should not be described as live market pricing or a guaranteed prediction of current market rates.
+| Category             | Technologies          |
+| -------------------- | --------------------- |
+| Programming Language | Python                |
+| Backend              | Flask                 |
+| Frontend             | HTML, CSS, JavaScript |
+| Deep Learning        | TensorFlow, Keras     |
+| Transfer Learning    | MobileNetV2           |
+| Image Processing     | Pillow, NumPy         |
+| Database             | MongoDB               |
+| AI Integration       | Google Gemini API     |
+| SMS Integration      | Fast2SMS API          |
+| Deployment           | Render                |
+| Version Control      | Git, GitHub           |
 
-## 📋 Prerequisites
+## 🧠 Deep Learning Model
 
-- Python 3.11 recommended for the development environment.
-- Git.
-- MongoDB Atlas or a local MongoDB instance, if required by the configured features.
-- A compatible trained disease classification model.
-- Google Gemini API key, if AI-assisted image validation requires it.
-- Additional credentials for any optional external services used by the application.
+ChilliNexis uses **MobileNetV2**, a convolutional neural network architecture based on transfer learning.
 
-## 📁 Project Structure
+The model is adapted for chilli leaf disease classification through:
+
+- Image preprocessing and resizing.
+- Transfer learning using pretrained MobileNetV2 weights.
+- Model training and fine-tuning.
+- Multi-class disease prediction.
+
+The model accepts chilli leaf images and predicts one of the five supported categories.
+
+## 📂 Project Structure
 
 ```text
 ChilliNexis/
 │
 ├── app.py
-├── mongodb_database.py
 ├── requirements.txt
-├── requirements_web.txt
-├── class_names.json
-├── indian_market_service.py
+├── Procfile
 ├── README.md
 │
-├── data/
-│   ├── indian_mandi_market_data.json
-│   └── indian_mandi_market_data.csv
-│
 ├── templates/
-│   └── ... HTML templates
+│   ├── base.html
+│   ├── index.html
+│   ├── about.html
+│   ├── diseases.html
+│   ├── assistant.html
+│   └── contact.html
 │
 ├── static/
 │   ├── css/
 │   ├── js/
 │   └── images/
 │
-├── tests/
-├── docs/
-├── chilli_disease_detection.ipynb
-├── Modal training outputs/
-└── Other Documents/
+├── data/
+│   └── Indian mandi market datasets
+│
+└── models/
+    └── Trained model files (configured separately)
 ```
 
-- `app.py` — Main Flask application.
-- `mongodb_database.py` — Database functionality, if used by the current application configuration.
-- `requirements.txt` — Python dependencies.
-- `requirements_web.txt` — Additional web dependencies.
-- `class_names.json` — Configured disease classification labels.
-- `indian_market_service.py` — Agricultural market-data processing service.
-- `data/` — Bundled market-data files.
-- `templates/` — HTML templates for the web interface.
-- `static/` — Frontend stylesheets, JavaScript, and images.
-- `tests/` — Automated tests.
-- `docs/` — Project documentation.
-- `chilli_disease_detection.ipynb` — Model development and experimentation notebook.
+*Note: This is a representative project structure. Model files and other large assets may be excluded from the Git repository and need to be configured separately.*
 
-## 🚀 Installation & Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone or Navigate to Project Directory
-
-Clone your own GitHub repository:
+### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/pvarshitha28/ChilliNexis.git
 cd ChilliNexis
 ```
 
-If the repository is already cloned, navigate to its directory instead.
-
-### 2. Create and Activate Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-**Windows PowerShell:**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**Windows Command Prompt:**
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-**Linux/Mac:**
+Activate it on Windows:
 
 ```bash
-source .venv/bin/activate
+venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
 
 ```bash
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If additional dependencies are required, review `requirements_web.txt` and install them as appropriate:
+### 4. Configure Environment Variables
 
-```bash
-pip install -r requirements_web.txt
-```
-
-Use compatible versions of TensorFlow, Keras, and related packages.
-
-### 4. Configure Image Validation
-
-If the application uses the Google Gemini API for image validation, configure the required API key in a local `.env` file.
-
-If local image-validation models or other supporting resources are required, follow the setup instructions for the specific implementation present in the repository.
-
-Large model files and optional resources are not included in this public repository unless explicitly added.
-
-### 5. Configure Environment Variables
-
-Create a local `.env` file in the project root and provide the values required by the application.
+Create a `.env` file in the project root directory.
 
 Example:
 
 ```env
-SECRET_KEY=replace_with_a_strong_secret_key
-MONGODB_URI=mongodb://localhost:27017/
-GEMINI_API_KEY=your_api_key_here
+SECRET_KEY=your_secret_key
+MONGO_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_gemini_api_key
+
+ENABLE_SMS=false
+FAST2SMS_API_KEY=your_fast2sms_api_key
+DEMO_SMS_PHONE=your_authorized_demo_number
 ```
 
-These are example settings. Confirm the exact variable names and configuration expected by the application. Configure email settings only if email functionality is enabled.
+Configure only the integrations you intend to use. Keep API keys, database credentials, and other secrets private. Never commit the `.env` file.
 
-**Security note:** Never upload actual API keys, passwords, database credentials, or other secrets to GitHub.
+For public deployment, keep SMS disabled unless a properly authorized setup is required.
 
-### 6. Start the Application
-
-Ensure that the required services, environment variables, and trained model are configured.
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open the local address printed in the terminal. The default development address is commonly:
+## 🔐 Security
 
-`http://127.0.0.1:5000`
+- Sensitive configuration is managed through environment variables.
+- `.env` files are excluded from version control.
+- SMS functionality is controlled through an environment setting.
+- When SMS is enabled, the backend restricts recipients to the configured demonstration number.
 
-The actual address and port depend on the application configuration.
+## ☁️ Deployment
 
-For production deployment, use a suitable production server and configure HTTPS, secrets, database access, and other security requirements.
+The application is configured for deployment using Render.
 
-## 📱 How to Use
+General deployment requirements:
 
-1. **Open the Application** — Start the server and visit the local application URL.
-2. **Sign In** — Register or log in if authentication is enabled.
-3. **Upload an Image** — Select a suitable chilli leaf image or use camera capture if available.
-4. **Validate the Image** — Use image validation if the configured service is enabled.
-5. **Analyse the Image** — Submit the image for disease classification.
-6. **Review Results** — Examine the predicted class, available confidence information, and supporting disease details.
-7. **Explore Other Features** — Access prediction history, analytics, disease references, or agricultural market data where available.
+- Connect the GitHub repository to Render.
+- Install dependencies from `requirements.txt`.
+- Configure the required environment variables in Render.
+- Configure the appropriate model and dataset assets.
+- Keep public SMS functionality disabled unless explicitly authorized.
 
-Classification results are intended to support preliminary assessment and should not replace expert agricultural diagnosis.
+## 🎯 Project Objectives
 
-## 🧪 API Endpoints
+- Automate chilli plant disease identification using deep learning.
+- Provide accessible plant health and severity information.
+- Recommend organic disease management practices.
+- Provide chilli market price insights.
+- Develop an integrated agricultural support platform.
 
-The application may provide endpoints for health checks, prediction, authentication, disease information, analytics, notifications, and administrative functions.
+## 🔮 Future Enhancements
 
-The precise routes, HTTP methods, authentication requirements, and response formats must be confirmed against the current `app.py` implementation before they are documented as supported API endpoints.
+- Expand the disease dataset for improved generalization.
+- Improve prediction accuracy across different environmental conditions.
+- Add regional agricultural market data.
+- Enhance crop health monitoring and analytics.
+- Extend multilingual support for farmers.
 
-## 📊 Disease Classes (AI Detectable)
+## 📚 Dataset
 
-The current model configuration contains five classification categories:
+The chilli disease classification model uses a preprocessed chilli disease image dataset.
 
-1. **Chilli Whitefly** — A category associated with whitefly-related damage.
-2. **Chilli Yellowish** — A category associated with yellowing symptoms.
-3. **Chilli Healthy** — A category representing healthy chilli leaves.
-4. **Chilli Anthracnose** — A category associated with anthracnose symptoms.
-5. **Chilli Leaf Curl Virus** — A category associated with leaf curl virus symptoms.
+**Dataset source:** Kaggle
 
-The disease reference guide may include additional diseases and pests beyond these five model classes. Reference-guide entries should not be interpreted as AI-detectable classes unless the trained model explicitly supports them.
+[Preprocessed Chilli Disease Dataset – Kaggle](https://www.kaggle.com/datasets/ravindubandara3002/preprocessed-chilli-disease-dataset)
 
-## 🛠️ Technology Stack
-
-| Layer                  | Technology                             |
-| ---------------------- | -------------------------------------- |
-| Backend                | Python, Flask                          |
-| Database               | MongoDB, where configured              |
-| Deep Learning          | TensorFlow, Keras                      |
-| AI-Assisted Validation | Google Gemini API, where configured    |
-| Computer Vision        | Image preprocessing and classification |
-| Password Security      | bcrypt, where implemented              |
-| Frontend               | HTML5, CSS3, JavaScript                |
-| Image Processing       | Pillow, NumPy                          |
-| Market Data            | Python, CSV, JSON                      |
-| Version Control        | Git, GitHub                            |
-
-## 🔐 Security Notes
-
-- Store passwords using an appropriate password-hashing mechanism.
-- Keep API keys and database credentials in environment variables.
-- Exclude `.env` files, secrets, and local configuration files from version control.
-- Validate uploaded images and user input.
-- Protect authenticated and administrative routes.
-- Use HTTPS and secure session-cookie settings in production.
-- Restrict database access to authorised users and services.
-- Review third-party dependencies and data licences before deployment or redistribution.
-
-## 🐛 Troubleshooting
-
-| Issue                         | Suggested Action                                                      |
-| ----------------------------- | --------------------------------------------------------------------- |
-| MongoDB connection failure    | Verify `MONGODB_URI`, database availability, and network permissions. |
-| Image-validation failure      | Check the configured validation service, API key, and dependencies.   |
-| Model-loading failure         | Confirm that a compatible model file exists at the configured path.   |
-| Incorrect class labels        | Check that `class_names.json` matches the model's output order.       |
-| Dependency errors             | Use the intended Python version and compatible package versions.      |
-| Port already in use           | Configure another available port or stop the process occupying it.    |
-| Email or notification failure | Verify the relevant service configuration and credentials.            |
-
-## 📄 License
-
-A project license has not yet been specified. Before publishing or redistributing the project, confirm the licensing requirements for the source code, datasets, pretrained models, and third-party components, then add an appropriate license.
-
-## 🎓 Credits
-
-**ChilliNexis — An Integrated Deep Learning Framework for Chilli Plant Disease Detection and Agricultural Decision Support**
-
-Developed using concepts and technologies from artificial intelligence, deep learning, machine learning, computer vision, web development, and agricultural technology.
-
-Dataset source: [Preprocessed Chilli Disease Dataset — Kaggle](https://www.kaggle.com/datasets/ravindubandara3002/preprocessed-chilli-disease-dataset)
-
-Third-party libraries, models, and datasets should be acknowledged in accordance with their respective licences and attribution requirements.
+Please refer to the original dataset page for its description, usage conditions, and attribution requirements.

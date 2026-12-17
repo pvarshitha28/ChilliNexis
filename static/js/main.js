@@ -1171,8 +1171,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Update disease name
-        document.getElementById('diseaseName').textContent = prediction.predicted_class;
-
+        
+        document.getElementById('diseaseName').textContent =
+    diseaseInfo.display_name || prediction.predicted_class;
         // Update confidence
         const confidence = prediction.confidence;
         document.getElementById('confidenceFill').style.width = `${confidence}%`;
@@ -1180,6 +1181,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Update description
         document.getElementById('diseaseDescription').textContent = diseaseInfo.description || 'No description available';
+
+        document.getElementById('diseaseNotes').textContent =
+    diseaseInfo.notes || 'No additional notes available.';
         // Update Plant Health Status using the detected disease severity
 const healthStatus = document.getElementById('healthStatus');
 const healthStatusNote = document.getElementById('healthStatusNote');
@@ -1200,7 +1204,8 @@ healthStatusNote.textContent =
 
         // Update symptoms
         updateList('symptomsList', diseaseInfo.symptoms || []);
-
+ 
+        updateList('causesList', diseaseInfo.causes || []);
         // Update treatment
         updateList('treatmentList', diseaseInfo.treatment || []);
 
@@ -1210,24 +1215,31 @@ healthStatusNote.textContent =
         // Update organic solutions
         updateList('organicList', diseaseInfo.organic_solutions || []);
 
-        // Update prognosis cards
+        
+        // Update prognosis cards only when their HTML elements exist
         if (data.prognosis) {
             const prog = data.prognosis;
 
-            // Life expectancy
-            document.getElementById('lifeWeeks').textContent = prog.life_weeks;
-            document.getElementById('lifeNote').textContent = prog.life_label;
-            const lifePct = Math.min((prog.life_weeks / 52) * 100, 100);
-            document.getElementById('lifeFill').style.width = `${lifePct}%`;
+            const setText = (id, value) => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = value ?? '';
+            };
 
-            // Yield
-            document.getElementById('yieldPct').textContent = prog.yield_percentage + '%';
-            document.getElementById('yieldNote').textContent = prog.yield_label;
-            document.getElementById('yieldFill').style.width = `${prog.yield_percentage}%`;
+            const setWidth = (id, value) => {
+                const element = document.getElementById(id);
+                if (element) element.style.width = `${value}%`;
+            };
 
-            // Next likely disease
-            document.getElementById('nextDiseaseName').textContent = prog.next_disease;
-            document.getElementById('nextDiseaseReason').textContent = prog.next_disease_reason;
+            setText('lifeWeeks', prog.life_weeks);
+            setText('lifeNote', prog.life_label);
+            setWidth('lifeFill', Math.min((prog.life_weeks / 52) * 100, 100));
+
+            setText('yieldPct', prog.yield_percentage + '%');
+            setText('yieldNote', prog.yield_label);
+            setWidth('yieldFill', prog.yield_percentage);
+
+            setText('nextDiseaseName', prog.next_disease);
+            setText('nextDiseaseReason', prog.next_disease_reason);
         }
 
         // Update probability chart

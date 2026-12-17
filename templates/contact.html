@@ -9,6 +9,7 @@
 {% endblock %}
 
 {% block content %}
+{% if false %}
     <!-- Page Hero Banner -->
     <section class="page-hero-banner">
         <div class="page-hero-img" style="background-image: url('{{ url_for('static', filename='images/background.jpg') }}');"></div>
@@ -150,6 +151,7 @@
     }
     </style>
 
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}

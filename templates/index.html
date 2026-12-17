@@ -113,20 +113,33 @@
     </div>
 
     <div class="diagnosis-actions">
-        <span class="analysis-label">
-            <i class="fas fa-microscope"></i>
-            Chilli leaf analysis
-        </span>
+    <span class="analysis-label">
+        <i class="fas fa-microscope"></i>
+        Chilli leaf analysis
+    </span>
 
-        <button type="button" class="btn btn-outline" id="sendSmsBtn">
-            <i class="fas fa-sms"></i> Send SMS Alert
-        </button>
-    </div>
-
-    <p id="smsStatus" role="status" aria-live="polite"></p>
+    {% if config.SMS_ENABLED %}
+    <button type="button" class="btn btn-outline" id="sendSmsBtn">
+        <i class="fas fa-sms"></i> Send SMS Alert
+    </button>
+    {% endif %}
 </div>
 
+{% if config.SMS_ENABLED %}
+<p id="smsStatus" role="status" aria-live="polite"></p>
+{% endif %}
 
+</div>
+
+ 
+             <!-- Important Note Card -->
+            <div class="info-card highlight">
+                 <div class="info-card-header">
+                      <i class="fas fa-info-circle"></i>
+                      <h4>Important Note</h4>
+                 </div>
+                    <p id="diseaseNotes">Loading...</p>
+            </div>
 
                 <!-- Symptoms Card -->
                 <div class="info-card">
@@ -138,7 +151,16 @@
                         <li>Loading...</li>
                     </ul>
                 </div>
-
+                <!-- Causes Card -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                         <i class="fas fa-search"></i>
+                         <h4>Possible Causes</h4>
+                    </div>
+                    <ul class="info-list" id="causesList">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
                 <!-- Treatment Card -->
                 <div class="info-card highlight">
                     <div class="info-card-header">
@@ -187,68 +209,9 @@
                     </div>
                 </div>
 
-                <!-- Plant Life Expectancy Card -->
-                <div class="info-card prognosis-card" id="lifeCard">
-                    <div class="info-card-header">
-                        <i class="fas fa-heartbeat"></i>
-                        <h4>Plant Life Expectancy</h4>
-                    </div>
-                    <div class="prognosis-content">
-                        <div class="prognosis-stat">
-                            <span class="prognosis-value" id="lifeWeeks">–</span>
-                            <span class="prognosis-unit">weeks remaining</span>
-                        </div>
-                        <div class="prognosis-bar-wrap">
-                            <div class="prognosis-bar">
-                                <div class="prognosis-fill life-fill" id="lifeFill"></div>
-                            </div>
-                        </div>
-                        <p class="prognosis-note" id="lifeNote"></p>
-                    </div>
-                </div>
+                
 
-                <!-- Expected Yield Card -->
-                <div class="info-card prognosis-card highlight" id="yieldCard">
-                    <div class="info-card-header">
-                        <i class="fas fa-seedling"></i>
-                        <h4>Expected Yield</h4>
-                    </div>
-                    <div class="prognosis-content">
-                        <div class="prognosis-stat">
-                            <span class="prognosis-value" id="yieldPct">–</span>
-                            <span class="prognosis-unit">% of normal yield</span>
-                        </div>
-                        <div class="prognosis-bar-wrap">
-                            <div class="prognosis-bar">
-                                <div class="prognosis-fill yield-fill" id="yieldFill"></div>
-                            </div>
-                        </div>
-                        <p class="prognosis-note" id="yieldNote"></p>
-                    </div>
-                </div>
-
-                <!-- Next Likely Disease Card -->
-                <div class="info-card prognosis-card danger" id="nextDiseaseCard">
-                    <div class="info-card-header">
-                        <i class="fas fa-virus"></i>
-                        <h4>Emerging Disease Risk</h4>
-                    </div>
-                    <div class="prognosis-content">
-                        <div class="next-disease-name" id="nextDiseaseName">–</div>
-                        <p class="next-disease-reason" id="nextDiseaseReason"></p>
-                    </div>
-                </div>
-
-                <!-- All Predictions Card -->
-                <div class="info-card">
-                    <div class="info-card-header">
-                        <i class="fas fa-chart-bar"></i>
-                        <h4>Probability Analysis</h4>
-                    </div>
-                    <div class="probability-chart" id="probabilityChart">
-                        <p>Loading...</p>
-                    </div>
-                </div>
+                
             </div>
         </div>
     </section>
